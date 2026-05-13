@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robotech Client Portal</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.2.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0a0d12;--surf:#111620;--surf2:#171d2a;
+  --bdr:rgba(99,179,237,0.12);--bdr2:rgba(99,179,237,0.22);
+  --blue:#3B82F6;--bdim:rgba(59,130,246,0.15);
+  --cyan:#22D3EE;--cdim:rgba(34,211,238,0.1);
+  --green:#10B981;--amber:#F59E0B;--red:#EF4444;
+  --txt:#E2E8F0;--muted:#64748B;--muted2:#94A3B8;
+  --mono:'JetBrains Mono',monospace;
+}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',sans-serif;font-size:13px;}
+.shell{display:flex;height:100vh;overflow:hidden;}
+
+/* SIDEBAR */
+.sidebar{width:220px;min-width:220px;background:var(--surf);border-right:1px solid var(--bdr);display:flex;flex-direction:column;overflow-y:auto;}
+.logo{padding:18px 18px 14px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:10px;}
+.logo-mark{width:32px;height:32px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;}
+.logo-text{font-size:15px;font-weight:600;}
+.logo-sub{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.client-badge{margin:10px 14px;background:var(--bdim);border:1px solid rgba(59,130,246,0.25);border-radius:8px;padding:9px 12px;}
+.client-name{font-size:13px;font-weight:600;}
+.client-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+.nav{padding:6px 8px;flex:1;}
+.nav-sec{font-size:10px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;padding:10px 12px 5px;}
+.ni{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;font-size:13px;color:var(--muted2);cursor:pointer;margin-bottom:1px;transition:all 0.15s;}
+.ni:hover,.ni.on{background:var(--bdim);color:var(--blue);}
+.ni.on{font-weight:500;}
+.ni i{font-size:15px;min-width:15px;}
+.nav-badge{margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:600;padding:2px 6px;border-radius:20px;}
+.sb-footer{padding:12px 14px;border-top:1px solid var(--bdr);font-size:11px;color:var(--muted);}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.topbar{height:52px;background:var(--surf);border-bottom:1px solid var(--bdr);display:flex;align-items:center;padding:0 20px;gap:14px;flex-shrink:0;}
+.topbar-title{font-size:15px;font-weight:600;flex:1;}
+.live{background:rgba(16,185,129,0.12);color:var(--green);font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid rgba(16,185,129,0.25);}
+.tb-btn{background:var(--surf2);border:1px solid var(--bdr2);color:var(--muted2);font-size:12px;padding:5px 12px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:5px;}
+.tb-btn:hover{border-color:var(--blue);color:var(--blue);}
+.content{flex:1;overflow-y:auto;padding:20px;background:var(--bg);}
+.page{display:none;}.page.on{display:block;}
+
+/* LAYOUT */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px;}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:16px;margin-bottom:16px;}
+.card{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:18px;}
+.kpi-l{font-size:11px;color:var(--muted);letter-spacing:.7px;text-transform:uppercase;margin-bottom:4px;}
+.kpi-v{font-size:22px;font-weight:700;}
+.kpi-d{font-size:11px;margin-top:3px;}
+.g{color:var(--green);}.a{color:var(--amber);}.r{color:var(--red);}.b{color:var(--blue);}.m{color:var(--muted);}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.sh h3{font-size:14px;font-weight:600;}
+
+/* BADGES */
+.bdg{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:500;padding:2px 8px;border-radius:5px;}
+.bdg.g{background:rgba(16,185,129,0.12);color:var(--green);border:1px solid rgba(16,185,129,0.2);}
+.bdg.a{background:rgba(245,158,11,0.12);color:var(--amber);border:1px solid rgba(245,158,11,0.2);}
+.bdg.r{background:rgba(239,68,68,0.12);color:var(--red);border:1px solid rgba(239,68,68,0.2);}
+.bdg.b{background:var(--bdim);color:var(--blue);border:1px solid rgba(59,130,246,0.2);}
+.bdg.m{background:var(--surf2);color:var(--muted2);border:1px solid var(--bdr);}
+.bdg.cy{background:var(--cdim);color:var(--cyan);border:1px solid rgba(34,211,238,0.2);}
+
+/* DOTS */
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.dot.g{background:var(--green);box-shadow:0 0 0 3px rgba(16,185,129,0.2);animation:pa 2s infinite;}
+.dot.a{background:var(--amber);}
+.dot.r{background:var(--red);}
+.dot.m2{background:#334155;}
+@keyframes pa{0%,100%{box-shadow:0 0 0 3px rgba(16,185,129,0.2);}50%{box-shadow:0 0 0 6px rgba(16,185,129,0.04);}}
+
+/* PROGRESS */
+.prog{height:5px;background:var(--surf2);border-radius:3px;overflow:hidden;margin-top:3px;}
+.prog-b{height:100%;border-radius:3px;}
+
+/* TIMELINE */
+.tl{display:flex;flex-direction:column;gap:10px;}
+.tl-item{display:flex;gap:10px;}
+.tl-dc{display:flex;flex-direction:column;align-items:center;}
+.tl-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:3px;}
+.tl-line{flex:1;width:1px;background:var(--bdr);margin-top:3px;}
+.tl-body{flex:1;padding-bottom:8px;}
+.tl-t{font-size:13px;font-weight:500;}
+.tl-s{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* AI PANEL */
+.ai-p{background:linear-gradient(135deg,rgba(59,130,246,0.08),rgba(34,211,238,0.05));border:1px solid rgba(59,130,246,0.25);border-radius:10px;padding:14px;}
+.ai-l{font-size:10px;color:var(--cyan);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px;font-weight:600;}
+.ai-t{font-size:12px;line-height:1.5;}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.tbl th{color:var(--muted);font-size:10px;letter-spacing:.8px;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--bdr);font-weight:500;text-align:left;}
+.tbl td{padding:10px 10px;border-bottom:1px solid var(--bdr);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--surf2);}
+
+/* HEATMAP */
+.hm{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;}
+.hm-cell{height:33px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;cursor:pointer;}
+.hm-cell:hover{opacity:.75;}
+
+/* SPEED ROW */
+.spd-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.spd-l{font-size:11px;color:var(--muted);min-width:80px;}
+.spd-v{font-size:12px;font-weight:700;color:var(--cyan);min-width:40px;text-align:right;font-family:var(--mono);}
+input[type=range]{flex:1;accent-color:var(--blue);cursor:pointer;}
+
+/* ═══ FLEET CARDS ═══ */
+.filter-bar{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;}
+.f-btn{background:var(--surf2);border:1px solid var(--bdr2);color:var(--muted2);font-size:11px;padding:5px 12px;border-radius:6px;cursor:pointer;}
+.f-btn:hover{border-color:var(--blue);color:var(--blue);}
+.f-btn.on{background:var(--bdim);border-color:rgba(59,130,246,0.5);color:var(--blue);}
+.r-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+.r-card{background:var(--surf);border:1px solid var(--bdr);border-radius:10px;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+.r-card:hover{border-color:rgba(59,130,246,0.4);}
+.r-card.sel{border:2px solid var(--blue);}
+.r-card.warn{border-color:rgba(245,158,11,0.5);}
+.r-card.crit{border-color:rgba(239,68,68,0.6);}
+.r-vis{height:138px;background:#0d1117;position:relative;display:flex;align-items:center;justify-content:center;}
+.r-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.04) 1px,transparent 1px);background-size:20px 20px;}
+.r-tag{position:absolute;top:7px;left:7px;font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;}
+.tw{background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(239,68,68,0.3);}
+.tp{background:rgba(59,130,246,0.2);color:#93c5fd;border:1px solid rgba(59,130,246,0.3);}
+.tpt{background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(16,185,129,0.3);}
+.r-sdot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;}
+.r-oee{position:absolute;bottom:6px;right:8px;font-size:11px;font-weight:700;}
+.r-info{padding:10px 12px;}
+.r-id{font-size:13px;font-weight:700;margin-bottom:1px;}
+.r-sub2{font-size:11px;color:var(--muted);margin-bottom:7px;}
+.r-mrow{display:flex;justify-content:space-between;}
+.r-m{text-align:center;}
+.r-mv{font-size:13px;font-weight:600;}
+.r-ml{font-size:10px;color:var(--muted);margin-top:1px;}
+
+/* DETAIL PANEL */
+.det{background:var(--surf);border:1px solid rgba(59,130,246,0.3);border-radius:12px;overflow:hidden;margin-bottom:16px;}
+.det-hdr{background:var(--surf2);border-bottom:1px solid var(--bdr);padding:12px 16px;display:flex;align-items:center;gap:12px;}
+.det-title{font-size:15px;font-weight:700;flex:1;}
+.x-btn{background:var(--surf2);border:1px solid var(--bdr2);color:var(--muted2);width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;}
+.x-btn:hover{color:var(--red);}
+.det-body{display:grid;grid-template-columns:1fr 1fr;}
+.det-left{border-right:1px solid var(--bdr);}
+.det-vis{height:190px;background:#0d1117;position:relative;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--bdr);}
+.det-vg{position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.05) 1px,transparent 1px);background-size:28px 28px;}
+.tcp-lbl{position:absolute;bottom:7px;left:10px;font-size:10px;color:var(--cyan);font-family:var(--mono);}
+.ax-row{display:flex;align-items:center;gap:7px;margin-bottom:5px;}
+.ax-l{font-size:11px;color:var(--muted);width:22px;}
+.ax-bar{flex:1;height:4px;background:var(--surf2);border-radius:2px;overflow:hidden;}
+.ax-fill{height:100%;border-radius:2px;background:var(--cyan);}
+.ax-v{font-size:11px;font-weight:600;color:var(--cyan);font-family:var(--mono);width:46px;text-align:right;}
+.d-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px 14px;}
+.d-stat{background:#0d1117;border-radius:7px;padding:8px;text-align:center;}
+.d-sv{font-size:15px;font-weight:700;}
+.d-sl{font-size:10px;color:var(--muted);margin-top:2px;}
+
+/* CONTROL PANEL */
+.ctrl{padding:14px 14px;}
+.ctrl-l{font-size:10px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px;}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px;}
+.m-btn{background:#0d1117;border:1px solid var(--bdr2);color:var(--muted);padding:5px 3px;border-radius:6px;cursor:pointer;text-align:center;font-size:11px;font-weight:600;}
+.m-btn:hover,.m-btn.on{background:var(--bdim);border-color:var(--blue);color:var(--blue);}
+.m-sub{font-size:9px;opacity:.65;display:block;margin-top:1px;}
+.ctabs{display:flex;background:#0d1117;border-radius:7px;padding:3px;gap:2px;margin-bottom:10px;}
+.ct{flex:1;padding:5px;border-radius:5px;font-size:11px;font-weight:500;cursor:pointer;color:var(--muted);text-align:center;}
+.ct.on{background:var(--blue);color:#fff;}
+.jog-wrap{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.jog-sec{background:#0d1117;border-radius:8px;padding:9px;}
+.jog-sec-l{font-size:10px;color:var(--muted);letter-spacing:.7px;text-transform:uppercase;margin-bottom:7px;}
+.jog-cross{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:90px;height:90px;margin:0 auto;}
+.jb{border:none;border-radius:5px;font-size:10px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.jb:active{transform:scale(.88);}
+.jb.up{background:rgba(34,211,238,0.2);color:var(--cyan);}
+.jb.dn{background:rgba(239,68,68,0.2);color:#fca5a5;}
+.jb.lr{background:rgba(245,158,11,0.15);color:var(--amber);}
+.jb.bl{background:rgba(59,130,246,0.18);color:#93c5fd;}
+.jb.ct{background:var(--surf2);color:#475569;}
+.jog-read{margin-top:7px;font-size:11px;display:flex;flex-direction:column;gap:3px;}
+.jr{display:flex;justify-content:space-between;}
+.jr-l{color:var(--muted);}
+.jr-v{color:var(--cyan);font-family:var(--mono);font-weight:600;}
+.prog-wrap{background:#0d1117;border-radius:7px;overflow:hidden;}
+.p-line{display:flex;align-items:center;gap:5px;padding:3px 7px;font-family:var(--mono);font-size:11px;}
+.p-line.act{background:rgba(34,211,238,0.1);border-left:2px solid var(--cyan);}
+.pl-n{color:#475569;min-width:16px;}
+.pl-cmd{color:#93c5fd;font-weight:700;}
+.pl-a{color:#6ee7b7;}
+.act-btns{display:flex;gap:5px;margin-top:10px;}
+.ab{flex:1;padding:8px 4px;border:none;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;}
+.ab:active{transform:scale(.97);}
+.ab-play{background:var(--green);color:#fff;}
+.ab-stop{background:var(--red);color:#fff;}
+.ab-home{background:var(--surf2);color:var(--muted2);border:1px solid var(--bdr2);}
+.sec-btns{display:flex;gap:5px;margin-top:7px;}
+.sb2{flex:1;background:var(--surf2);border:1px solid var(--bdr2);color:var(--muted2);padding:6px;border-radius:7px;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;}
+.sb2:hover{border-color:var(--blue);color:var(--blue);}
+.sb2.brake-on{color:var(--red);border-color:rgba(239,68,68,0.4);}
+
+/* CHAT */
+.chat-box{display:flex;flex-direction:column;gap:12px;max-height:360px;overflow-y:auto;}
+.chat-msg{display:flex;gap:8px;align-items:flex-start;}
+.chat-av{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;}
+.chat-av.bot{background:var(--blue);color:#fff;}
+.chat-av.usr{background:var(--surf2);color:var(--muted2);}
+.chat-bubble{background:var(--surf2);border:1px solid var(--bdr);border-radius:9px;padding:9px 13px;font-size:12px;line-height:1.5;flex:1;}
+.chat-bubble.usr{background:var(--bdim);border-color:rgba(59,130,246,0.2);}
+.code-bl{background:#0d1117;border:1px solid var(--bdr);border-radius:7px;padding:10px;font-size:11px;font-family:var(--mono);color:#a5f3fc;margin-top:6px;overflow-x:auto;}
+.chat-in-row{display:flex;gap:8px;margin-top:14px;}
+.chat-in{flex:1;background:var(--surf2);border:1px solid var(--bdr2);border-radius:9px;padding:9px 13px;color:var(--txt);font-size:12px;outline:none;}
+.chat-in::placeholder{color:var(--muted);}
+.send-btn{background:var(--blue);border:none;color:#fff;border-radius:9px;padding:9px 14px;cursor:pointer;font-size:12px;font-weight:600;}
+
+/* TWIN */
+.twin-canvas{background:var(--surf2);border:1px solid var(--bdr);border-radius:12px;height:240px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.twin-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.05) 1px,transparent 1px);background-size:30px 30px;}
+
+/* TICKETS */
+.ticket{background:var(--surf2);border:1px solid var(--bdr);border-radius:9px;padding:12px;margin-bottom:9px;}
+.ticket-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;}
+
+/* ═══ SUBSCRIPTION ═══ */
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;}
+.plan-card{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:22px;position:relative;overflow:hidden;display:flex;flex-direction:column;}
+.plan-card.active-plan{border-color:rgba(59,130,246,0.5);}
+.plan-card.active-plan::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue);}
+.plan-card.featured{border-color:rgba(34,211,238,0.45);}
+.plan-card.featured::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--cyan);}
+.plan-chip{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:4px;display:inline-block;margin-bottom:10px;}
+.plan-chip.current{background:rgba(59,130,246,0.18);color:var(--blue);border:1px solid rgba(59,130,246,0.35);}
+.plan-chip.popular{background:rgba(34,211,238,0.15);color:var(--cyan);border:1px solid rgba(34,211,238,0.3);}
+.plan-chip.base{background:var(--surf2);color:var(--muted2);border:1px solid var(--bdr);}
+.plan-name{font-size:17px;font-weight:700;margin-bottom:4px;}
+.plan-desc{font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.4;}
+.plan-price{font-size:28px;font-weight:800;letter-spacing:-1px;margin-bottom:2px;}
+.plan-period{font-size:11px;color:var(--muted);}
+.plan-divider{height:1px;background:var(--bdr);margin:16px 0;}
+.plan-features{display:flex;flex-direction:column;gap:7px;flex:1;}
+.plan-feat{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted2);}
+.plan-feat i{font-size:14px;margin-top:1px;flex-shrink:0;}
+.plan-feat.yes i{color:var(--green);}
+.plan-feat.no i{color:#334155;}
+.plan-feat.no{color:#475569;}
+.plan-btn{margin-top:16px;padding:10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;text-align:center;border:none;}
+.plan-btn.current-btn{background:var(--surf2);color:var(--muted2);border:1px solid var(--bdr2);cursor:default;}
+.plan-btn.upgrade-btn{background:var(--blue);color:#fff;}
+.plan-btn.top-btn{background:var(--cyan);color:#0d1117;font-weight:700;}
+
+.addon-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
+.addon-card{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:18px;position:relative;overflow:hidden;}
+.addon-card.vision{border-color:rgba(139,92,246,0.35);}
+.addon-card.vision::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:#8B5CF6;}
+.addon-card.aiopt{border-color:rgba(34,211,238,0.35);}
+.addon-card.aiopt::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--cyan);}
+.addon-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:10px;}
+.addon-icon.vision{background:rgba(139,92,246,0.15);color:#A78BFA;}
+.addon-icon.aiopt{background:rgba(34,211,238,0.12);color:var(--cyan);}
+.addon-feats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;}
+.addon-feat{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted2);background:var(--surf2);border-radius:7px;padding:7px 10px;}
+.addon-feat i{font-size:13px;}
+.addon-feat.vf i{color:#A78BFA;}
+.addon-feat.af i{color:var(--cyan);}
+.addon-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.am{background:#0d1117;border-radius:8px;padding:10px;text-align:center;}
+.am-v{font-size:18px;font-weight:700;}
+.am-l{font-size:10px;color:var(--muted);margin-top:2px;}
+.addon-btn{width:100%;padding:10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:none;}
+.addon-btn.vision-btn{background:#7C3AED;color:#fff;}
+.addon-btn.aiopt-btn{background:var(--cyan);color:#0d1117;font-weight:700;}
+
+.csm{background:rgba(0,0,0,0.25);border-radius:9px;padding:12px;text-align:center;}
+.csm-v{font-size:20px;font-weight:700;}
+.csm-l{font-size:11px;color:var(--muted);margin-top:3px;}
+.usage-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.usage-lbl{font-size:12px;color:var(--muted);min-width:160px;}
+.usage-bar{flex:1;height:6px;background:var(--surf2);border-radius:3px;overflow:hidden;}
+.usage-fill{height:100%;border-radius:3px;}
+.usage-val{font-size:12px;font-weight:600;min-width:44px;text-align:right;}
+.compare-table{width:100%;border-collapse:collapse;font-size:12px;}
+.compare-table th{color:var(--muted);font-size:11px;padding:8px 12px;border-bottom:1px solid var(--bdr);font-weight:500;text-align:left;}
+.compare-table td{padding:9px 12px;border-bottom:1px solid rgba(99,179,237,0.07);vertical-align:middle;}
+.compare-table td.pc,.compare-table th.pc{text-align:center;}
+.compare-table tr:last-child td{border-bottom:none;}
+.compare-table tr:hover td{background:var(--surf2);}
+.ck{color:var(--green);font-size:15px;}
+.cx{color:#334155;font-size:15px;}
+.ca{color:var(--amber);font-size:11px;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ═══ SIDEBAR ═══ -->
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">RT</div>
+    <div><div class="logo-text">Robotech</div><div class="logo-sub">Client Portal</div></div>
+  </div>
+  <div class="client-badge">
+    <div class="client-name">ПАО МеталлПро</div>
+    <div class="client-sub">34 робота · Profi</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-sec">Производство</div>
+    <div class="ni" onclick="nav('overview',this)"><i class="ti ti-layout-dashboard"></i> Обзор производства</div>
+    <div class="ni on" onclick="nav('fleet',this)"><i class="ti ti-robot"></i> Мой флот роботов</div>
+    <div class="ni" onclick="nav('oee',this)"><i class="ti ti-chart-bar"></i> OEE и эффективность</div>
+    <div class="ni" onclick="nav('downtime',this)"><i class="ti ti-clock-pause"></i> Простои и причины</div>
+    <div class="nav-sec">Техобслуживание</div>
+    <div class="ni" onclick="nav('maint',this)"><i class="ti ti-tool"></i> Предикт. обслуживание<span class="nav-badge">3</span></div>
+    <div class="ni" onclick="nav('alerts',this)"><i class="ti ti-bell"></i> Тревоги и события</div>
+    <div class="nav-sec">AI Модули</div>
+    <div class="ni" onclick="nav('aiopt',this)"><i class="ti ti-cpu"></i> AI Optimization Engine</div>
+    <div class="ni" onclick="nav('vision',this)"><i class="ti ti-eye"></i> Vision AI</div>
+    <div class="nav-sec">Инструменты</div>
+    <div class="ni" onclick="nav('twin',this)"><i class="ti ti-cube-3d"></i> Цифровой двойник</div>
+    <div class="ni" onclick="nav('copilot',this)"><i class="ti ti-message-bolt"></i> AI Ассистент</div>
+    <div class="ni" onclick="nav('programs',this)"><i class="ti ti-code"></i> Программы роботов</div>
+    <div class="nav-sec">Аккаунт</div>
+    <div class="ni" onclick="nav('subs',this)"><i class="ti ti-credit-card"></i> Подписка и тарифы</div>
+    <div class="ni" onclick="nav('tickets',this)"><i class="ti ti-headset"></i> Заявки в поддержку</div>
+    <div class="ni" onclick="nav('docs',this)"><i class="ti ti-file-description"></i> Документация</div>
+  </nav>
+  <div class="sb-footer"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;margin-right:5px;"></span>Системы в норме · RMCS 2.4.1</div>
+</div>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="pageTitle">Мой флот роботов</div>
+    <span class="live">● Live</span>
+    <span style="font-size:11px;color:var(--muted);font-family:var(--mono);" id="clk">--:--:--</span>
+    <button class="tb-btn"><i class="ti ti-bell"></i> 3</button>
+    <button class="tb-btn"><i class="ti ti-user"></i> Иванов А.В.</button>
+  </div>
+
+  <div class="content">
+
+  <!-- ════ ОБЗОР ════ -->
+  <div class="page" id="pg-overview">
+    <div class="g4">
+      <div class="card"><div class="kpi-l">OEE сегодня</div><div class="kpi-v g">83.4%</div><div class="kpi-d g">↑ +2.1% vs вчера</div></div>
+      <div class="card"><div class="kpi-l">Роботов в работе</div><div class="kpi-v">31 / 34</div><div class="kpi-d m">3 на обслуживании</div></div>
+      <div class="card"><div class="kpi-l">Выпуск деталей</div><div class="kpi-v">14 820</div><div class="kpi-d g">↑ +340 vs план</div></div>
+      <div class="card"><div class="kpi-l">Простои сегодня</div><div class="kpi-v a">47 мин</div><div class="kpi-d r">↑ +12 мин</div></div>
+    </div>
+    <div class="g4">
+      <div class="card"><div class="kpi-l">Uptime флота</div><div class="kpi-v">97.3%</div><div class="kpi-d g">Цель: 95%</div></div>
+      <div class="card"><div class="kpi-l">Брак / дефекты</div><div class="kpi-v">1.2%</div><div class="kpi-d g">↓ −0.3%</div></div>
+      <div class="card"><div class="kpi-l">Время цикла avg</div><div class="kpi-v">4.2 сек</div><div class="kpi-d g">AI −0.6с</div></div>
+      <div class="card"><div class="kpi-l">Активных тревог</div><div class="kpi-v r">3</div><div class="kpi-d r">1 критическая</div></div>
+    </div>
+    <div class="g21">
+      <div class="card">
+        <div class="sh"><h3>Статус флота — тепловая карта</h3></div>
+        <div style="display:flex;gap:12px;margin-bottom:10px;font-size:11px;color:var(--muted);">
+          <span><span style="width:10px;height:10px;border-radius:2px;background:#10b981;display:inline-block;margin-right:4px;"></span>В работе</span>
+          <span><span style="width:10px;height:10px;border-radius:2px;background:#f59e0b;display:inline-block;margin-right:4px;"></span>Предупр.</span>
+          <span><span style="width:10px;height:10px;border-radius:2px;background:#ef4444;display:inline-block;margin-right:4px;"></span>Простой</span>
+          <span><span style="width:10px;height:10px;border-radius:2px;background:#334155;display:inline-block;margin-right:4px;"></span>ТО</span>
+        </div>
+        <div class="hm" id="heatmap"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="ai-p">
+          <div class="ai-l"><i class="ti ti-sparkles"></i> AI Insight</div>
+          <div class="ai-t">За 30 дней AI оптимизация дала <strong style="color:var(--cyan)">+7.1% OEE</strong> и сократила цикл с 4.8 до 4.2 сек. Главный резерв — RT-017: устранение даст ещё +1.8%.</div>
+        </div>
+        <div class="card">
+          <div class="sh"><h3>Последние события</h3></div>
+          <div class="tl">
+            <div class="tl-item"><div class="tl-dc"><div class="tl-dot" style="background:var(--red)"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-t">RT-017 — высокая вибрация J3</div><div class="tl-s">18 мин назад · Сварка №2</div></div></div>
+            <div class="tl-item"><div class="tl-dc"><div class="tl-dot" style="background:var(--green)"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-t">RT-009 — OTA RMCS 2.4.1</div><div class="tl-s">1 ч назад</div></div></div>
+            <div class="tl-item"><div class="tl-dc"><div class="tl-dot" style="background:var(--amber)"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-t">RT-023 — перегрев J2 (72°C)</div><div class="tl-s">2 ч назад · Сварка №1</div></div></div>
+            <div class="tl-item"><div class="tl-dc"><div class="tl-dot" style="background:var(--blue)"></div></div><div class="tl-body"><div class="tl-t">Плановое ТО: RT-031, RT-032</div><div class="tl-s">Вчера 14:20</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="sh"><h3>Производство по сменам</h3></div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+          <div><div style="display:flex;justify-content:space-between;"><span class="m">Смена 1 (06–14)</span><span style="font-weight:600">5 240 дет.</span></div><div class="prog"><div class="prog-b" style="width:87%;background:var(--green)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;"><span class="m">Смена 2 (14–22)</span><span style="font-weight:600">5 890 дет.</span></div><div class="prog"><div class="prog-b" style="width:98%;background:var(--blue)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;"><span class="m">Смена 3 (22–06)</span><span style="font-weight:600">3 690 дет.</span></div><div class="prog"><div class="prog-b" style="width:61%;background:var(--amber)"></div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sh"><h3>OEE компоненты</h3></div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+          <div><div style="display:flex;justify-content:space-between;"><span class="m">Доступность</span><span style="font-weight:600">91.2%</span></div><div class="prog"><div class="prog-b" style="width:91%;background:var(--blue)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;"><span class="m">Производительность</span><span style="font-weight:600">88.6%</span></div><div class="prog"><div class="prog-b" style="width:89%;background:var(--cyan)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;"><span class="m">Качество</span><span style="font-weight:600">98.1%</span></div><div class="prog"><div class="prog-b" style="width:98%;background:var(--green)"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ФЛОТ ════ -->
+  <div class="page on" id="pg-fleet">
+    <div class="g4">
+      <div class="card"><div class="kpi-l">В работе</div><div class="kpi-v g">12</div></div>
+      <div class="card"><div class="kpi-l">Предупреждение</div><div class="kpi-v a">4</div></div>
+      <div class="card"><div class="kpi-l">Простой / ТО</div><div class="kpi-v r">3</div></div>
+      <div class="card"><div class="kpi-l">Avg OEE</div><div class="kpi-v">82.7%</div></div>
+    </div>
+    <div class="filter-bar" style="margin-bottom:6px;">
+      <button class="f-btn on" onclick="filt('all',this)">Все (17)</button>
+      <button class="f-btn" onclick="filt('weld',this)"><span style="color:#fca5a5">●</span> Сварка</button>
+      <button class="f-btn" onclick="filt('pal',this)"><span style="color:#93c5fd">●</span> Паллетирование</button>
+      <button class="f-btn" onclick="filt('paint',this)"><span style="color:#6ee7b7">●</span> Покраска</button>
+      <button class="f-btn" onclick="filt('online',this)">● Онлайн</button>
+      <button class="f-btn" onclick="filt('alert',this)">⚠ Тревоги</button>
+    </div>
+    <div class="filter-bar">
+      <span style="font-size:11px;color:var(--muted);padding:5px 4px;align-self:center;">Вендор:</span>
+      <button class="f-btn" onclick="filt('v-robotech',this)"><span style="color:#3B82F6">◆</span> Robotech</button>
+      <button class="f-btn" onclick="filt('v-step',this)"><span style="color:#10B981">◆</span> Step</button>
+      <button class="f-btn" onclick="filt('v-kuka',this)"><span style="color:#F59E0B">◆</span> KUKA</button>
+      <button class="f-btn" onclick="filt('v-fanuc',this)"><span style="color:#EF4444">◆</span> Fanuc</button>
+      <button class="f-btn" onclick="filt('v-ligent',this)"><span style="color:#A78BFA">◆</span> Ligent</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px;">
+      <div style="background:var(--surf);border:1px solid rgba(59,130,246,0.25);border-radius:9px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;">
+        <div><div style="font-size:11px;color:#3B82F6;font-weight:700;letter-spacing:.5px;">Robotech</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">4 робота</div></div>
+        <div style="font-size:18px;font-weight:700;color:#3B82F6;">◆</div>
+      </div>
+      <div style="background:var(--surf);border:1px solid rgba(16,185,129,0.25);border-radius:9px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;">
+        <div><div style="font-size:11px;color:#10B981;font-weight:700;letter-spacing:.5px;">Step</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">3 робота</div></div>
+        <div style="font-size:18px;font-weight:700;color:#10B981;">◆</div>
+      </div>
+      <div style="background:var(--surf);border:1px solid rgba(245,158,11,0.25);border-radius:9px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;">
+        <div><div style="font-size:11px;color:#F59E0B;font-weight:700;letter-spacing:.5px;">KUKA</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">3 робота</div></div>
+        <div style="font-size:18px;font-weight:700;color:#F59E0B;">◆</div>
+      </div>
+      <div style="background:var(--surf);border:1px solid rgba(239,68,68,0.25);border-radius:9px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;">
+        <div><div style="font-size:11px;color:#EF4444;font-weight:700;letter-spacing:.5px;">Fanuc</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">3 робота</div></div>
+        <div style="font-size:18px;font-weight:700;color:#EF4444;">◆</div>
+      </div>
+      <div style="background:var(--surf);border:1px solid rgba(167,139,250,0.25);border-radius:9px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;">
+        <div><div style="font-size:11px;color:#A78BFA;font-weight:700;letter-spacing:.5px;">Ligent</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">4 робота</div></div>
+        <div style="font-size:18px;font-weight:700;color:#A78BFA;">◆</div>
+      </div>
+    </div>
+    <div class="r-grid" id="rGrid"></div>
+    <!-- Detail panel -->
+    <div class="det" id="detPanel" style="display:none;">
+      <div class="det-hdr">
+        <div class="dot g" id="dDot" style="flex-shrink:0;"></div>
+        <div style="flex:1;"><div class="det-title" id="dId">RT-001</div><div style="font-size:11px;color:var(--muted);" id="dSub">RT6-EW · Сварка №1</div></div>
+        <div id="dBdg" class="bdg g"></div>
+        <button class="x-btn" onclick="closeDet()">×</button>
+      </div>
+      <div class="det-body">
+        <div class="det-left">
+          <div class="det-vis">
+            <div class="det-vg"></div>
+            <div id="dSvg" style="position:relative;z-index:2;"></div>
+            <div class="tcp-lbl" id="dTcp">TCP: X=847 Y=124 Z=512 мм</div>
+          </div>
+          <div style="padding:12px 14px;border-bottom:1px solid var(--bdr);">
+            <div style="font-size:10px;color:var(--muted);letter-spacing:.7px;text-transform:uppercase;margin-bottom:8px;">Положение осей</div>
+            <div id="axWrap"></div>
+          </div>
+          <div class="d-stats" id="dStats"></div>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-l">Пульт управления</div>
+          <div style="font-size:10px;color:var(--muted);margin-bottom:5px;">Режим</div>
+          <div class="modes">
+            <div class="m-btn on" onclick="setMode('T1',this)">T1<span class="m-sub">250мм/с</span></div>
+            <div class="m-btn" onclick="setMode('T2',this)">T2<span class="m-sub">500мм/с</span></div>
+            <div class="m-btn" onclick="setMode('A',this)">Auto<span class="m-sub">прог.</span></div>
+            <div class="m-btn" onclick="setMode('E',this)">Ext<span class="m-sub">сеть</span></div>
+          </div>
+          <div class="spd-row">
+            <span class="spd-l">Скорость</span>
+            <input type="range" id="spdS" min="5" max="100" value="30" step="1" oninput="document.getElementById('spdV').textContent=this.value+'%'">
+            <span class="spd-v" id="spdV">30%</span>
+          </div>
+          <div class="ctabs">
+            <div class="ct on" onclick="ctab('jog',this)">Ручное</div>
+            <div class="ct" onclick="ctab('prog',this)">Программа</div>
+            <div class="ct" onclick="ctab('par',this)">Параметры</div>
+          </div>
+          <div id="tJog">
+            <div class="jog-wrap">
+              <div class="jog-sec">
+                <div class="jog-sec-l">Положение XYZ</div>
+                <div class="jog-cross">
+                  <div></div><button class="jb up" onclick="jog('z',1)">Z+</button><div></div>
+                  <button class="jb lr" onclick="jog('y',-1)">Y−</button><button class="jb ct">·</button><button class="jb lr" onclick="jog('y',1)">Y+</button>
+                  <button class="jb bl" onclick="jog('x',-1)">X−</button><button class="jb dn" onclick="jog('z',-1)">Z−</button><button class="jb bl" onclick="jog('x',1)">X+</button>
+                </div>
+                <div class="jog-read">
+                  <div class="jr"><span class="jr-l">X</span><span class="jr-v" id="jX">847.0</span><span style="font-size:10px;color:var(--muted)"> мм</span></div>
+                  <div class="jr"><span class="jr-l">Y</span><span class="jr-v" id="jY">124.0</span><span style="font-size:10px;color:var(--muted)"> мм</span></div>
+                  <div class="jr"><span class="jr-l">Z</span><span class="jr-v" id="jZ">512.0</span><span style="font-size:10px;color:var(--muted)"> мм</span></div>
+                </div>
+              </div>
+              <div class="jog-sec">
+                <div class="jog-sec-l">Ориентация RxRyRz</div>
+                <div class="jog-cross">
+                  <div></div><button class="jb up" onclick="jog('rx',1)">RX+</button><div></div>
+                  <button class="jb lr" onclick="jog('ry',-1)">RY−</button><button class="jb ct">·</button><button class="jb lr" onclick="jog('ry',1)">RY+</button>
+                  <button class="jb bl" onclick="jog('rz',-1)">RZ−</button><button class="jb dn" onclick="jog('rx',-1)">RX−</button><button class="jb bl" onclick="jog('rz',1)">RZ+</button>
+                </div>
+                <div class="jog-read">
+                  <div class="jr"><span class="jr-l">RX</span><span class="jr-v" id="jRX">0.0</span><span style="font-size:10px;color:var(--muted)"> °</span></div>
+                  <div class="jr"><span class="jr-l">RY</span><span class="jr-v" id="jRY">0.0</span><span style="font-size:10px;color:var(--muted)"> °</span></div>
+                  <div class="jr"><span class="jr-l">RZ</span><span class="jr-v" id="jRZ">0.0</span><span style="font-size:10px;color:var(--muted)"> °</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="tProg" style="display:none;">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:6px;" id="pName">weld_seam_A12</div>
+            <div class="prog-wrap" id="pWrap"></div>
+          </div>
+          <div id="tPar" style="display:none;"><div id="parWrap"></div></div>
+          <div class="act-btns">
+            <button class="ab ab-play" id="playBtn" onclick="togglePlay()">▶ Пуск</button>
+            <button class="ab ab-stop" onclick="doStop()">■ Стоп</button>
+            <button class="ab ab-home" onclick="doHome()">⌂ Home</button>
+          </div>
+          <div class="sec-btns">
+            <button class="sb2" id="brakeBtn" onclick="toggleBrake()">🔒 Тормоз</button>
+            <button class="sb2" style="color:var(--amber);border-color:rgba(245,158,11,0.3);">📞 Вызов сервиса</button>
+          </div>
+          <div class="ai-p" style="margin-top:10px;">
+            <div class="ai-l">✦ AI Diagnostics</div>
+            <div class="ai-t" id="dAi">Выберите робота для диагностики</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- List -->
+    <div class="card">
+      <div class="sh"><h3>Список всех роботов</h3><div style="display:flex;gap:6px;"><span class="bdg g">12 онлайн</span><span class="bdg a">4 предупр.</span><span class="bdg r">3 ТО/авария</span></div></div>
+      <table class="tbl"><thead><tr><th>Робот</th><th>Вендор</th><th>Тип</th><th>Линия</th><th>Статус</th><th>OEE</th><th>Темп.</th><th></th></tr></thead><tbody id="listTbl"></tbody></table>
+    </div>
+  </div>
+
+  <!-- ════ OEE ════ -->
+  <div class="page" id="pg-oee">
+    <div class="g4">
+      <div class="card"><div class="kpi-l">OEE флота</div><div class="kpi-v g">83.4%</div><div class="kpi-d g">World class ≥85%</div></div>
+      <div class="card"><div class="kpi-l">Доступность</div><div class="kpi-v">91.2%</div><div class="kpi-d g">↑ +1.4%</div></div>
+      <div class="card"><div class="kpi-l">Производительность</div><div class="kpi-v">88.6%</div><div class="kpi-d g">↑ +3.2% AI</div></div>
+      <div class="card"><div class="kpi-l">Качество</div><div class="kpi-v">98.1%</div><div class="kpi-d g">Брак 1.9%</div></div>
+    </div>
+    <div class="g21">
+      <div class="card">
+        <div class="sh"><h3>OEE по роботам</h3></div>
+        <table class="tbl"><thead><tr><th>Робот</th><th>Линия</th><th>OEE</th><th>Доступн.</th><th>Произв.</th><th>Тренд</th></tr></thead>
+        <tbody>
+          <tr><td><strong>RT-001</strong></td><td>Сварка №1</td><td><span style="color:var(--green);font-weight:600">91.3%</span></td><td>96%</td><td>94%</td><td class="g">↑</td></tr>
+          <tr><td><strong>RT-008</strong></td><td>Паллет. №1</td><td><span style="color:var(--green);font-weight:600">89.7%</span></td><td>94%</td><td>93%</td><td class="g">↑</td></tr>
+          <tr><td><strong>RT-014</strong></td><td>Сварка №2</td><td><span style="color:var(--amber);font-weight:600">79.2%</span></td><td>88%</td><td>88%</td><td class="a">→</td></tr>
+          <tr><td><strong>RT-023</strong></td><td>Сварка №1</td><td><span style="color:var(--amber);font-weight:600">76.1%</span></td><td>85%</td><td>87%</td><td class="a">→</td></tr>
+          <tr><td><strong>RT-017</strong></td><td>Сварка №2</td><td><span style="color:var(--red);font-weight:600">62.3%</span></td><td>74%</td><td>82%</td><td class="r">↓</td></tr>
+        </tbody></table>
+      </div>
+      <div class="ai-p" style="align-self:start;">
+        <div class="ai-l">✦ Рекомендация AI</div>
+        <div class="ai-t" style="margin-bottom:10px;">RT-017 тянет флот вниз. Устранение вибрации J3 прогнозирует рост до <strong style="color:var(--cyan)">~79%</strong>. Эффект для флота: +2.4%.</div>
+        <button class="tb-btn" onclick="nav('maint',null)">Открыть предикт. ТО →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ПРОСТОИ ════ -->
+  <div class="page" id="pg-downtime">
+    <div class="g4">
+      <div class="card"><div class="kpi-l">Простои сегодня</div><div class="kpi-v a">47 мин</div></div>
+      <div class="card"><div class="kpi-l">Простои за неделю</div><div class="kpi-v">5.4 ч</div><div class="kpi-d r">↑ +0.8ч</div></div>
+      <div class="card"><div class="kpi-l">Потеря выпуска</div><div class="kpi-v r">3 870 дет.</div></div>
+      <div class="card"><div class="kpi-l">MTTR среднее</div><div class="kpi-v">1.8 ч</div><div class="kpi-d g">↓ −22 мин</div></div>
+    </div>
+    <div class="card">
+      <div class="sh"><h3>Журнал простоев</h3></div>
+      <table class="tbl"><thead><tr><th>Дата/время</th><th>Робот</th><th>Причина</th><th>Длит.</th><th>Потеря</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td class="m">12.05 10:42</td><td><strong>RT-017</strong></td><td>Вибрация J3 — превышение порога</td><td class="r">27 мин</td><td>162 дет.</td><td><span class="bdg r">Активный</span></td></tr>
+        <tr><td class="m">12.05 08:15</td><td>RT-023</td><td>Перегрев J2 — автоостанов</td><td>20 мин</td><td>120 дет.</td><td><span class="bdg g">Устранён</span></td></tr>
+        <tr><td class="m">11.05 22:30</td><td>RT-031</td><td>Плановое ТО</td><td>4.5 ч</td><td>Запланировано</td><td><span class="bdg g">Завершено</span></td></tr>
+        <tr><td class="m">10.05 09:22</td><td>RT-014</td><td>Переналадка программы</td><td>35 мин</td><td>210 дет.</td><td><span class="bdg b">Запланир.</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <!-- ════ ПРЕДИКТ. ТО ════ -->
+  <div class="page" id="pg-maint">
+    <div class="g4">
+      <div class="card"><div class="kpi-l">Критических рисков</div><div class="kpi-v r">1</div></div>
+      <div class="card"><div class="kpi-l">Высокий риск (7д)</div><div class="kpi-v a">3</div></div>
+      <div class="card"><div class="kpi-l">Плановых ТО (мес.)</div><div class="kpi-v">6</div></div>
+      <div class="card"><div class="kpi-l">Экономия простоев</div><div class="kpi-v g">↓ 34%</div></div>
+    </div>
+    <div class="g21">
+      <div class="card">
+        <div class="sh"><h3>AI Прогноз отказов</h3></div>
+        <table class="tbl"><thead><tr><th>Робот</th><th>Компонент</th><th>Риск</th><th>Остаток ресурса</th><th>Рекомендация</th></tr></thead>
+        <tbody>
+          <tr><td><strong>RT-017</strong></td><td>Редуктор J3</td><td><span class="bdg r">91% Критич.</span></td><td class="r">~48 ч</td><td>Замена немедленно</td></tr>
+          <tr><td>RT-023</td><td>Серво J2</td><td><span class="bdg a">74% Высокий</span></td><td class="a">~180 ч</td><td>ТО на этой неделе</td></tr>
+          <tr><td>RT-008</td><td>Подшипник J1</td><td><span class="bdg a">61% Высокий</span></td><td class="a">~260 ч</td><td>Мониторинг</td></tr>
+          <tr><td>RT-014</td><td>Кабели</td><td><span class="bdg b">38% Средний</span></td><td>~720 ч</td><td>Плановое ТО</td></tr>
+          <tr><td>RT-001</td><td>Охлаждение</td><td><span class="bdg m">18% Низкий</span></td><td>~1 800 ч</td><td>По регламенту</td></tr>
+        </tbody></table>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="ai-p"><div class="ai-l">✦ Predictive AI</div><div class="ai-t" style="font-size:12px;">RT-017 J3: аномалия вибрации нарастает 6 суток. Паттерн — усталостный износ редуктора. Внеплановый отказ в течение 48 ч предотвратит замена сейчас.</div></div>
+        <div class="card">
+          <div class="sh"><h3>Расписание ТО — май</h3></div>
+          <div style="font-size:12px;display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--bdr);"><span class="m">RT-017 · Редуктор J3</span><span class="bdg r">Сегодня</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--bdr);"><span class="m">RT-023 · Серво J2</span><span class="bdg a">15 мая</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;"><span class="m">RT-001 · Охлаждение</span><span class="bdg g">1 июня</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ТРЕВОГИ ════ -->
+  <div class="page" id="pg-alerts">
+    <div class="g4">
+      <div class="card"><div class="kpi-l">Активных тревог</div><div class="kpi-v r">3</div></div>
+      <div class="card"><div class="kpi-l">Предупреждений</div><div class="kpi-v a">8</div></div>
+      <div class="card"><div class="kpi-l">Устранено сегодня</div><div class="kpi-v g">5</div></div>
+      <div class="card"><div class="kpi-l">Среднее время устранения</div><div class="kpi-v">22 мин</div></div>
+    </div>
+    <div class="card">
+      <div class="sh"><h3>Активные тревоги</h3></div>
+      <table class="tbl"><thead><tr><th>Время</th><th>Робот</th><th>Код</th><th>Описание</th><th>Приоритет</th><th>Действие</th></tr></thead>
+      <tbody>
+        <tr><td class="m" style="font-family:var(--mono);font-size:11px;">10:42:17</td><td><strong>RT-017</strong></td><td style="font-family:var(--mono);color:var(--red)">0x4A21</td><td>Вибрация J3 = 88 м/с² (лимит 60)</td><td><span class="bdg r">Критичный</span></td><td><button class="tb-btn" style="font-size:11px;" onclick="nav('tickets',null)">Заявка →</button></td></tr>
+        <tr><td class="m" style="font-family:var(--mono);font-size:11px;">08:15:04</td><td><strong>RT-023</strong></td><td style="font-family:var(--mono);color:var(--amber)">0x3B10</td><td>Температура J2 = 72°C (лимит 75°C)</td><td><span class="bdg a">Высокий</span></td><td><button class="tb-btn" style="font-size:11px;">Мониторинг</button></td></tr>
+        <tr><td class="m" style="font-family:var(--mono);font-size:11px;">07:33:49</td><td><strong>RT-014</strong></td><td style="font-family:var(--mono);color:var(--amber)">0x2C05</td><td>Нагрузка мотора J1 &gt; 85% / 20 мин</td><td><span class="bdg a">Средний</span></td><td><button class="tb-btn" style="font-size:11px;">Мониторинг</button></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <!-- ════ AI OPTIMIZATION ENGINE ════ -->
+  <div class="page" id="pg-aiopt">
+    <div class="g4">
+      <div class="card"><div class="kpi-l">Рост OEE (прогноз)</div><div class="kpi-v" style="color:var(--cyan)">+7.1%</div><div class="kpi-d g">для вашего флота</div></div>
+      <div class="card"><div class="kpi-l">Сокращение Cycle Time</div><div class="kpi-v" style="color:var(--cyan)">−12.4%</div><div class="kpi-d m">avg по флоту</div></div>
+      <div class="card"><div class="kpi-l">Экономия энергии</div><div class="kpi-v" style="color:var(--green)">−8.7%</div></div>
+      <div class="card"><div class="kpi-l">ROI модуля</div><div class="kpi-v" style="color:var(--cyan)">4.2×</div><div class="kpi-d g">&lt;2 мес. окупаемость</div></div>
+    </div>
+    <div style="background:linear-gradient(135deg,rgba(34,211,238,0.08),rgba(59,130,246,0.05));border:1px solid rgba(34,211,238,0.25);border-radius:12px;padding:22px;margin-bottom:18px;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;">
+        <div>
+          <div style="font-size:11px;color:var(--cyan);letter-spacing:1px;text-transform:uppercase;font-weight:600;margin-bottom:4px;">AI Optimization Engine · Recurring License</div>
+          <div style="font-size:20px;font-weight:700;">+7% производительности линии</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">Реальная цифра из установок на производственных предприятиях</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:26px;font-weight:800;color:var(--cyan)">₽150 000</div>
+          <div style="font-size:11px;color:var(--muted)">/ месяц · весь флот</div>
+          <button class="tb-btn" style="margin-top:10px;" onclick="nav('subs',null)">Подключить →</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+        <div style="background:rgba(0,0,0,0.25);border-radius:9px;padding:14px;border:1px solid rgba(34,211,238,0.15);">
+          <i class="ti ti-route" style="font-size:20px;color:var(--cyan);margin-bottom:7px;display:block;"></i>
+          <div style="font-size:13px;font-weight:600;margin-bottom:5px;">Траектории</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.4;">PTP/LIN/CIRC оптимизированы под минимальный jerk и время</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.25);border-radius:9px;padding:14px;border:1px solid rgba(34,211,238,0.15);">
+          <i class="ti ti-bolt" style="font-size:20px;color:var(--cyan);margin-bottom:7px;display:block;"></i>
+          <div style="font-size:13px;font-weight:600;margin-bottom:5px;">Энергопотребление</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.4;">FOC + adaptive smoothing снижают пиковую нагрузку −8.7%</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.25);border-radius:9px;padding:14px;border:1px solid rgba(34,211,238,0.15);">
+          <i class="ti ti-clock-bolt" style="font-size:20px;color:var(--cyan);margin-bottom:7px;display:block;"></i>
+          <div style="font-size:13px;font-weight:600;margin-bottom:5px;">Cycle Time</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.4;">Blend radius и overlap transitions сокращают цикл до −12%</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.25);border-radius:9px;padding:14px;border:1px solid rgba(34,211,238,0.15);">
+          <i class="ti ti-wave-sine" style="font-size:20px;color:var(--cyan);margin-bottom:7px;display:block;"></i>
+          <div style="font-size:13px;font-weight:600;margin-bottom:5px;">Acceleration Profile</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.4;">S-curve вместо трапеции — меньше вибрации, дольше ресурс</div>
+        </div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="sh"><h3>До / После AI Optimization</h3></div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;"><span class="m">Время цикла</span><span><span style="color:var(--muted);text-decoration:line-through;margin-right:8px;">4.8 сек</span><span style="color:var(--cyan);font-weight:700;">4.2 сек</span></span></div><div style="height:8px;background:#334155;border-radius:3px;margin-bottom:3px;"></div><div style="height:8px;background:var(--cyan);border-radius:3px;width:87%;opacity:.7;"></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;"><span class="m">OEE</span><span><span style="color:var(--muted);text-decoration:line-through;margin-right:8px;">76.3%</span><span style="color:var(--green);font-weight:700;">83.4%</span></span></div><div style="height:8px;background:#334155;border-radius:3px;position:relative;margin-bottom:3px;"><div style="position:absolute;top:0;left:0;height:8px;width:76%;background:#475569;border-radius:3px;"></div></div><div style="height:8px;background:#334155;border-radius:3px;position:relative;"><div style="position:absolute;top:0;left:0;height:8px;width:83%;background:var(--green);border-radius:3px;opacity:.7;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;"><span class="m">Энергия (кВт·ч/смена)</span><span><span style="color:var(--muted);text-decoration:line-through;margin-right:8px;">284</span><span style="color:var(--green);font-weight:700;">259</span></span></div><div style="height:8px;background:#334155;border-radius:3px;margin-bottom:3px;"></div><div style="height:8px;background:var(--green);border-radius:3px;width:91%;opacity:.7;"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sh"><h3>Калькулятор экономии</h3></div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="spd-row"><span class="spd-l">Роботов:</span><input type="range" min="5" max="100" value="34" step="1" oninput="updateCalc(this.value)"><span class="spd-v" id="calcR">34</span></div>
+          <div class="spd-row"><span class="spd-l">Смен/день:</span><input type="range" min="1" max="3" value="2" step="1" oninput="updateCalcS(this.value)"><span class="spd-v" id="calcS">2</span></div>
+          <div style="background:#0d1117;border-radius:9px;padding:14px;margin-top:4px;">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Прогноз экономии / год</div>
+            <div style="font-size:30px;font-weight:800;color:var(--cyan);" id="calcResult">₽17.0M</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;" id="calcDetail">34 роб. × 2 смены × 250K₽</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="background:var(--surf2);border-radius:8px;padding:10px;text-align:center;"><div style="font-size:16px;font-weight:700;color:var(--green);" id="calcPayback">1.1 мес</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">Окупаемость</div></div>
+            <div style="background:var(--surf2);border-radius:8px;padding:10px;text-align:center;"><div style="font-size:16px;font-weight:700;color:var(--cyan);">+7.1%</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">Рост OEE</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ VISION AI ════ -->
+  <div class="page" id="pg-vision">
+    <div class="g4">
+      <div class="card"><div class="kpi-l">Активных камер</div><div class="kpi-v">0</div><div class="kpi-d m">Модуль не подключён</div></div>
+      <div class="card"><div class="kpi-l">Точность детекции</div><div class="kpi-v" style="color:#A78BFA">97.4%</div><div class="kpi-d m">Avg по клиентам</div></div>
+      <div class="card"><div class="kpi-l">Задержка</div><div class="kpi-v" style="color:#A78BFA">&lt;20 мс</div><div class="kpi-d m">Real-time</div></div>
+      <div class="card"><div class="kpi-l">Поддерживает камер</div><div class="kpi-v">до 8</div><div class="kpi-d m">на подписку</div></div>
+    </div>
+    <div style="background:linear-gradient(135deg,rgba(139,92,246,0.1),rgba(59,130,246,0.05));border:1px solid rgba(139,92,246,0.3);border-radius:12px;padding:22px;margin-bottom:18px;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;">
+        <div>
+          <div style="font-size:11px;color:#A78BFA;letter-spacing:1px;text-transform:uppercase;font-weight:600;margin-bottom:4px;">Vision AI · Recurring License</div>
+          <div style="font-size:20px;font-weight:700;">Компьютерное зрение для линии</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">Подключается к любому тарифному плану Robotech</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:26px;font-weight:800;color:#A78BFA">₽120 000</div>
+          <div style="font-size:11px;color:var(--muted)">/ месяц · до 8 камер</div>
+          <button class="tb-btn" style="margin-top:10px;" onclick="nav('subs',null)">Подключить →</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+        <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:16px;border:1px solid rgba(139,92,246,0.15);">
+          <i class="ti ti-scan" style="font-size:18px;color:#A78BFA;margin-bottom:7px;display:block;"></i>
+          <div style="font-size:13px;font-weight:600;color:#A78BFA;margin-bottom:6px;">Распознавание деталей</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.5;">Тип, ориентация и положение детали для роботизированного захвата.</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:16px;border:1px solid rgba(139,92,246,0.15);">
+          <i class="ti ti-certificate" style="font-size:18px;color:#A78BFA;margin-bottom:7px;display:block;"></i>
+          <div style="font-size:13px;font-weight:600;color:#A78BFA;margin-bottom:6px;">Quality Inspection</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.5;">100% автоматический контроль вместо выборочного ручного.</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:16px;border:1px solid rgba(139,92,246,0.15);">
+          <i class="ti ti-package" style="font-size:18px;color:#A78BFA;margin-bottom:7px;display:block;"></i>
+          <div style="font-size:13px;font-weight:600;color:#A78BFA;margin-bottom:6px;">Bin Picking</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.5;">3D-позиционирование и захват деталей из навалки в реальном времени.</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:16px;border:1px solid rgba(139,92,246,0.15);">
+          <i class="ti ti-alert-triangle" style="font-size:18px;color:#A78BFA;margin-bottom:7px;display:block;"></i>
+          <div style="font-size:13px;font-weight:600;color:#A78BFA;margin-bottom:6px;">Defect Detection</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.5;">Царапины, поры сварки, геом. отклонения. AI обучается на ваших дефектах.</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:16px;border:1px solid rgba(139,92,246,0.15);">
+          <i class="ti ti-text-recognition" style="font-size:18px;color:#A78BFA;margin-bottom:7px;display:block;"></i>
+          <div style="font-size:13px;font-weight:600;color:#A78BFA;margin-bottom:6px;">OCR / маркировка</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.5;">Серийные номера, QR, маркировка. Автоматическая прослеживаемость.</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.25);border-radius:10px;padding:16px;border:1px solid rgba(139,92,246,0.15);">
+          <i class="ti ti-adjustments" style="font-size:18px;color:#A78BFA;margin-bottom:7px;display:block;"></i>
+          <div style="font-size:13px;font-weight:600;color:#A78BFA;margin-bottom:6px;">Обучение моделей</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.5;">Загружайте свои примеры дефектов, дообучайте модели. No-code AI.</div>
+        </div>
+      </div>
+    </div>
+    <div class="ai-p">
+      <div class="ai-l"><i class="ti ti-sparkles"></i> Для ПАО МеталлПро</div>
+      <div class="ai-t">На линии сварки №2 зафиксировано 312 дефектов за 30 дней. Vision AI обеспечит <strong style="color:var(--cyan)">100% покрытие</strong> вместо 15% выборки и снизит дефектность с 1.9% до <strong style="color:var(--cyan)">~0.4%</strong>. Потенциальная экономия: <strong style="color:var(--cyan)">₽2.8M / год</strong>.</div>
+    </div>
+  </div>
+
+  <!-- ════ ЦИФРОВОЙ ДВОЙНИК ════ -->
+  <div class="page" id="pg-twin">
+    <div class="g4">
+      <div class="card"><div class="kpi-l">Ячеек в симуляции</div><div class="kpi-v">5</div></div>
+      <div class="card"><div class="kpi-l">Коллизий</div><div class="kpi-v g">0</div></div>
+      <div class="card"><div class="kpi-l">Программ offline</div><div class="kpi-v">23</div></div>
+      <div class="card"><div class="kpi-l">Время цикла (sim)</div><div class="kpi-v">3.8 с</div><div class="kpi-d g">vs реал. 4.2 с</div></div>
+    </div>
+    <div class="g21">
+      <div class="card">
+        <div class="sh"><h3>Ячейка сварки №2 — RT-Cell-12</h3></div>
+        <div class="twin-canvas">
+          <div class="twin-grid"></div>
+          <svg viewBox="0 0 220 200" width="200" height="180" xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:2;">
+            <ellipse cx="110" cy="190" rx="65" ry="8" fill="#10b981" opacity=".1"/>
+            <rect x="78" y="170" width="64" height="22" rx="6" fill="#10b981" opacity=".18" stroke="#10b981" stroke-width="1.5" stroke-opacity=".5"/>
+            <rect x="91" y="115" width="27" height="56" rx="6" fill="rgba(148,163,184,.13)" stroke="#10b981" stroke-width="1.5" stroke-opacity=".65"/>
+            <circle cx="104" cy="120" r="14" fill="rgba(148,163,184,.18)" stroke="#10b981" stroke-width="2" stroke-opacity=".85"/>
+            <circle cx="104" cy="120" r="7" fill="#10b981" opacity=".45"/>
+            <rect x="98" y="68" width="22" height="56" rx="5" transform="rotate(-18 104 115)" fill="rgba(148,163,184,.13)" stroke="#10b981" stroke-width="1.4" stroke-opacity=".55"/>
+            <circle cx="104" cy="113" r="10" fill="rgba(148,163,184,.18)" stroke="#10b981" stroke-width="1.8" stroke-opacity=".7"/>
+            <rect x="101" y="40" width="18" height="44" rx="4" transform="rotate(30 116 80)" fill="rgba(148,163,184,.11)" stroke="#10b981" stroke-width="1.2" stroke-opacity=".42"/>
+            <ellipse cx="156" cy="55" rx="7" ry="3.5" fill="#fca5a5" opacity=".85"/>
+            <line x1="156" y1="52" x2="172" y2="37" stroke="#fca5a5" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="175" cy="34" r="4" fill="#f59e0b" opacity=".9"/>
+            <path d="M 55 28 Q 92 52 156 48" stroke="#fca5a5" stroke-width="1.2" fill="none" stroke-dasharray="4 3" opacity=".35"/>
+            <circle cx="196" cy="20" r="6" fill="#10b981" opacity=".9"/>
+          </svg>
+          <div style="position:absolute;bottom:9px;left:11px;font-size:10px;color:var(--cyan);font-family:var(--mono);">SIM · RT-Cell-12 · 47 FPS</div>
+          <div style="position:absolute;top:9px;right:9px;display:flex;gap:5px;"><span class="bdg g">Нет коллизий</span><span class="bdg cy">Sync Live</span></div>
+        </div>
+        <div style="display:flex;gap:7px;margin-top:10px;">
+          <button class="tb-btn" style="flex:1;justify-content:center;"><i class="ti ti-player-play"></i> Запустить</button>
+          <button class="tb-btn" style="flex:1;justify-content:center;"><i class="ti ti-player-pause"></i> Пауза</button>
+          <button class="tb-btn" style="flex:1;justify-content:center;"><i class="ti ti-refresh"></i> Сброс</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div class="sh"><h3>Параметры ячейки</h3></div>
+          <div style="font-size:12px;display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;justify-content:space-between;"><span class="m">Время цикла (sim)</span><span class="g" style="font-weight:600;">3.8 сек</span></div>
+            <div style="display:flex;justify-content:space-between;"><span class="m">Макс. скорость TCP</span><span style="font-weight:600;">1 200 мм/с</span></div>
+            <div style="display:flex;justify-content:space-between;"><span class="m">Тип траектории</span><span class="bdg b">LIN+CIRC</span></div>
+            <div style="display:flex;justify-content:space-between;"><span class="m">Сглаживание</span><span class="bdg g">Вкл.</span></div>
+            <div style="display:flex;justify-content:space-between;"><span class="m">Коллизий</span><span class="bdg g">0</span></div>
+          </div>
+        </div>
+        <div class="ai-p"><div class="ai-l">✦ Sim AI</div><div class="ai-t" style="font-size:12px;">Замена PTP→CIRC в точке P3 + Blend 30мм сокращает цикл с 4.2 до 3.8 сек (−9.5%).</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ AI АССИСТЕНТ ════ -->
+  <div class="page" id="pg-copilot">
+    <div class="g12">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="card" style="padding:14px;">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:9px;font-weight:500;">Быстрые запросы</div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <button class="tb-btn" style="justify-content:flex-start;font-size:12px;" onclick="sendAi('Что означает ошибка 0x4A21?')"><i class="ti ti-arrow-right"></i> Ошибка 0x4A21</button>
+            <button class="tb-btn" style="justify-content:flex-start;font-size:12px;" onclick="sendAi('Как снизить время цикла на 10%?')"><i class="ti ti-arrow-right"></i> Снизить Cycle Time</button>
+            <button class="tb-btn" style="justify-content:flex-start;font-size:12px;" onclick="sendAi('Сгенерируй программу LIN-сварки')"><i class="ti ti-arrow-right"></i> Программа LIN-сварки</button>
+            <button class="tb-btn" style="justify-content:flex-start;font-size:12px;" onclick="sendAi('Настрой паллетирование 500мм')"><i class="ti ti-arrow-right"></i> Паллетирование 500мм</button>
+            <button class="tb-btn" style="justify-content:flex-start;font-size:12px;" onclick="sendAi('Как настроить EtherCAT мастер?')"><i class="ti ti-arrow-right"></i> EtherCAT мастер</button>
+          </div>
+        </div>
+        <div class="card" style="padding:14px;">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:7px;font-weight:500;">Контекст</div>
+          <div style="font-size:12px;display:flex;flex-direction:column;gap:5px;"><div><span class="bdg b" style="margin-right:6px;">RT-017</span>Текущий робот</div><div><span class="bdg r" style="margin-right:6px;">Алерт</span>Вибрация J3</div><div><span class="bdg m" style="margin-right:6px;">RMCS</span>v2.4.1</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sh"><h3>AI Ассистент RMCS</h3></div>
+        <div class="chat-box" id="chatBox">
+          <div class="chat-msg"><div class="chat-av bot">AI</div><div class="chat-bubble">Привет! Я AI ассистент Robotech. Помогу с программированием, диагностикой и оптимизацией RMCS. Контекст: флот ПАО МеталлПро, 34 робота, RMCS 2.4.1.</div></div>
+          <div class="chat-msg"><div class="chat-av usr"><i class="ti ti-user" style="font-size:13px;"></i></div><div class="chat-bubble usr">Что означает ошибка 0x4A21?</div></div>
+          <div class="chat-msg"><div class="chat-av bot">AI</div><div class="chat-bubble"><strong>0x4A21 — Vibration Threshold Exceeded (J3)</strong><br><br>Вибрация 88 м/с² превышает лимит 60 м/с². AI прогноз: износ редуктора J3, вероятность 91%.<div class="code-bl">SetAxisParam(AXIS_J3, PARAM_MAX_JERK, 700);
+RunDiagCycle(AXIS_J3, DIAG_VIBRATION);</div></div></div>
+        </div>
+        <div class="chat-in-row">
+          <input class="chat-in" id="chatIn" placeholder="Задай вопрос по роботу или RMCS..." onkeydown="if(event.key==='Enter')sendChatMsg()">
+          <button class="send-btn" onclick="sendChatMsg()"><i class="ti ti-send"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ПРОГРАММЫ ════ -->
+  <div class="page" id="pg-programs">
+    <div class="g4">
+      <div class="card"><div class="kpi-l">Программ в библиотеке</div><div class="kpi-v">47</div></div>
+      <div class="card"><div class="kpi-l">Активных на роботах</div><div class="kpi-v">23</div></div>
+      <div class="card"><div class="kpi-l">Ожидают загрузки</div><div class="kpi-v a">4</div></div>
+      <div class="card"><div class="kpi-l">Последнее обновление</div><div class="kpi-v" style="font-size:17px;">Сегодня</div></div>
+    </div>
+    <div class="card">
+      <div class="sh"><h3>Библиотека программ</h3><button class="tb-btn"><i class="ti ti-upload"></i> Загрузить</button></div>
+      <table class="tbl"><thead><tr><th>Название</th><th>Тип</th><th>Роботов</th><th>Версия</th><th>Изменено</th><th>Статус</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><strong>weld_seam_A12</strong></td><td>Сварка / LIN</td><td>RT-001, RT-004, RT-007</td><td style="font-family:var(--mono);font-size:11px;">v3.2</td><td class="m">10 мая</td><td><span class="bdg g">Активна</span></td><td><button class="tb-btn" style="font-size:11px;">Открыть</button></td></tr>
+        <tr><td><strong>pallet_box_500</strong></td><td>Паллет. / PTP</td><td>RT-008, RT-009</td><td style="font-family:var(--mono);font-size:11px;">v2.1</td><td class="m">8 мая</td><td><span class="bdg g">Активна</span></td><td><button class="tb-btn" style="font-size:11px;">Открыть</button></td></tr>
+        <tr><td><strong>weld_seam_A12_v33</strong></td><td>Сварка / LIN+CIRC</td><td>—</td><td style="font-family:var(--mono);font-size:11px;">v3.3</td><td class="m">12 мая</td><td><span class="bdg a">Ожид. загрузки</span></td><td><button class="tb-btn" style="font-size:11px;">Выгрузить →</button></td></tr>
+        <tr><td><strong>paint_base_coat</strong></td><td>Покраска / LIN+CIRC</td><td>RT-021, RT-022</td><td style="font-family:var(--mono);font-size:11px;">v1.4</td><td class="m">5 мая</td><td><span class="bdg g">Активна</span></td><td><button class="tb-btn" style="font-size:11px;">Открыть</button></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <!-- ════ ПОДПИСКА ════ -->
+  <div class="page" id="pg-subs">
+    <div style="background:linear-gradient(135deg,rgba(59,130,246,0.1),rgba(34,211,238,0.06));border:1px solid rgba(59,130,246,0.3);border-radius:12px;padding:20px;margin-bottom:20px;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;">
+        <div>
+          <div style="font-size:11px;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;font-weight:600;">Ваш текущий план</div>
+          <div style="font-size:20px;font-weight:700;">Robotech Profi</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;">Активен с 1 января 2025 · Следующее списание: 1 июля 2025</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:28px;font-weight:800;color:var(--blue);">₽200 000</div>
+          <div style="font-size:11px;color:var(--muted);">/ месяц · 34 робота</div>
+          <span class="bdg g" style="margin-top:6px;display:inline-flex;">● Активна</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+        <div class="csm"><div class="csm-v" style="color:var(--blue);">34</div><div class="csm-l">Роботов в лицензии</div></div>
+        <div class="csm"><div class="csm-v" style="color:var(--green);">97.3%</div><div class="csm-l">Uptime флота</div></div>
+        <div class="csm"><div class="csm-v" style="color:var(--amber);">4 / 12</div><div class="csm-l">Выездов использовано</div></div>
+        <div class="csm"><div class="csm-v">31 дек</div><div class="csm-l">Истекает (2025)</div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <div class="sh"><h3>Использование лимитов</h3><span class="bdg b">Profi план</span></div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="usage-bar-row"><span class="usage-lbl">Роботов в мониторинге</span><div class="usage-bar"><div class="usage-fill" style="width:100%;background:var(--blue)"></div></div><span class="usage-val b">34 / 34</span></div>
+        <div class="usage-bar-row"><span class="usage-lbl">Выездной сервис / год</span><div class="usage-bar"><div class="usage-fill" style="width:33%;background:var(--green)"></div></div><span class="usage-val g">4 / 12</span></div>
+        <div class="usage-bar-row"><span class="usage-lbl">Программ в библиотеке</span><div class="usage-bar"><div class="usage-fill" style="width:94%;background:var(--cyan)"></div></div><span class="usage-val" style="color:var(--cyan)">47 / 50</span></div>
+        <div class="usage-bar-row"><span class="usage-lbl">Открытых тикетов</span><div class="usage-bar"><div class="usage-fill" style="width:40%;background:var(--amber)"></div></div><span class="usage-val a">4 / 10</span></div>
+      </div>
+    </div>
+    <div class="sh" style="margin-bottom:14px;"><h3>Тарифные планы RMCS</h3><span style="font-size:12px;color:var(--muted);">За 1 робота / месяц</span></div>
+    <div class="plan-grid">
+      <div class="plan-card">
+        <span class="plan-chip base">Старт</span>
+        <div class="plan-name">Robotech Base</div>
+        <div class="plan-desc">Для флотов до 10 роботов.</div>
+        <div class="plan-price" style="color:var(--muted2);">₽3 500</div>
+        <div class="plan-period">/ робот / месяц</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feat yes"><i class="ti ti-check"></i>Мониторинг до 10 роботов</div>
+          <div class="plan-feat yes"><i class="ti ti-check"></i>Тепловая карта и алерты</div>
+          <div class="plan-feat yes"><i class="ti ti-check"></i>OTA обновления (2/мес.)</div>
+          <div class="plan-feat yes"><i class="ti ti-check"></i>Библиотека программ (20)</div>
+          <div class="plan-feat no"><i class="ti ti-x"></i>Предиктивное ТО (AI)</div>
+          <div class="plan-feat no"><i class="ti ti-x"></i>AI Optimization Engine</div>
+          <div class="plan-feat no"><i class="ti ti-x"></i>Цифровой двойник</div>
+          <div class="plan-feat no"><i class="ti ti-x"></i>Выездной сервис</div>
+        </div>
+        <button class="plan-btn upgrade-btn">Выбрать план</button>
+      </div>
+      <div class="plan-card active-plan">
+        <span class="plan-chip current">● Ваш план</span>
+        <div class="plan-name">Robotech Profi</div>
+        <div class="plan-desc">Средние и крупные флоты. Полный мониторинг, предикт. ТО.</div>
+        <div class="plan-price" style="color:var(--blue);">₽5 900</div>
+        <div class="plan-period">/ робот / месяц</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feat yes"><i class="ti ti-check"></i>Мониторинг до 50 роботов</div>
+          <div class="plan-feat yes"><i class="ti ti-check"></i>Предиктивное ТО (AI)</div>
+          <div class="plan-feat yes"><i class="ti ti-check"></i>OTA без ограничений</div>
+          <div class="plan-feat yes"><i class="ti ti-check"></i>Библиотека программ (50)</div>
+          <div class="plan-feat yes"><i class="ti ti-check"></i>Выездной сервис 12/год</div>
+          <div class="plan-feat yes"><i class="ti ti-check"></i>Цифровой двойник</div>
+          <div class="plan-feat no"><i class="ti ti-x"></i>AI Optimization Engine</div>
+        </div>
+        <button class="plan-btn current-btn">Текущий план</button>
+      </div>
+      <div class="plan-card featured">
+        <span class="plan-chip popular">Рекомендуем</span>
+        <div class="plan-name">Robotech Enterprise</div>
+        <div class="plan-desc">Безлимитный флот. AI Optimization. Инженер 24/7.</div>
+        <div class="plan-price" style="color:var(--cyan);">₽9 800</div>
+        <div class="plan-period">/ робот / месяц</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feat yes"><i class="ti ti-check"></i>Флот без ограничений</div>
+          <div class="plan-feat yes"><i class="ti ti-check"></i>AI Optimization Engine <span class="bdg cy" style="font-size:10px;">+7%</span></div>
+          <div class="plan-feat yes"><i class="ti ti-check"></i>Предиктивное ТО (AI)</div>
+          <div class="plan-feat yes"><i class="ti ti-check"></i>Выездной сервис ∞</div>
+          <div class="plan-feat yes"><i class="ti ti-check"></i>Выделенный инженер 24/7</div>
+          <div class="plan-feat yes"><i class="ti ti-check"></i>SLA реакция 4 часа</div>
+          <div class="plan-feat yes"><i class="ti ti-check"></i>Vision AI включён</div>
+        </div>
+        <button class="plan-btn top-btn">Перейти на Enterprise</button>
+      </div>
+    </div>
+    <div class="sh" style="margin-bottom:14px;"><h3>Дополнительные модули</h3><span style="font-size:12px;color:var(--muted);">Recurring-лицензии</span></div>
+    <div class="addon-grid">
+      <div class="addon-card vision">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+          <div class="addon-icon vision"><i class="ti ti-eye"></i></div>
+          <span class="bdg m">Не подключён</span>
+        </div>
+        <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Vision AI</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.4;">Распознавание деталей, quality inspection, bin picking, OCR, defect detection.</div>
+        <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:12px;"><span style="font-size:24px;font-weight:800;color:#A78BFA">₽120 000</span><span style="font-size:11px;color:var(--muted)">/ мес · до 8 камер</span></div>
+        <div class="addon-feats">
+          <div class="addon-feat vf"><i class="ti ti-scan"></i> Распознавание деталей</div>
+          <div class="addon-feat vf"><i class="ti ti-certificate"></i> Quality Inspection</div>
+          <div class="addon-feat vf"><i class="ti ti-package"></i> Bin Picking AI</div>
+          <div class="addon-feat vf"><i class="ti ti-text-recognition"></i> OCR</div>
+          <div class="addon-feat vf"><i class="ti ti-alert-triangle"></i> Defect Detection</div>
+          <div class="addon-feat vf"><i class="ti ti-adjustments"></i> Обучение моделей</div>
+        </div>
+        <div class="addon-metrics">
+          <div class="am"><div class="am-v" style="color:#A78BFA">97.4%</div><div class="am-l">Точность AI</div></div>
+          <div class="am"><div class="am-v" style="color:#A78BFA">60 fps</div><div class="am-l">Скорость</div></div>
+          <div class="am"><div class="am-v" style="color:#A78BFA">&lt;20мс</div><div class="am-l">Задержка</div></div>
+        </div>
+        <button class="addon-btn vision-btn" onclick="nav('vision',null)">Подключить Vision AI →</button>
+      </div>
+      <div class="addon-card aiopt">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+          <div class="addon-icon aiopt"><i class="ti ti-cpu"></i></div>
+          <span class="bdg m">Не подключён</span>
+        </div>
+        <div style="font-size:15px;font-weight:700;margin-bottom:4px;">AI Optimization Engine</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.4;">Следующий уровень. Продаётся как <strong style="color:var(--cyan)">«+7% производительности линии»</strong>.</div>
+        <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:12px;"><span style="font-size:24px;font-weight:800;color:var(--cyan)">₽150 000</span><span style="font-size:11px;color:var(--muted)">/ мес · весь флот</span></div>
+        <div class="addon-feats">
+          <div class="addon-feat af"><i class="ti ti-route"></i> Оптимизация траекторий</div>
+          <div class="addon-feat af"><i class="ti ti-bolt"></i> Энергопотребление</div>
+          <div class="addon-feat af"><i class="ti ti-clock-bolt"></i> Cycle Time</div>
+          <div class="addon-feat af"><i class="ti ti-wave-sine"></i> Acceleration Profile</div>
+          <div class="addon-feat af"><i class="ti ti-trending-up"></i> Throughput Prediction</div>
+          <div class="addon-feat af"><i class="ti ti-refresh-alert"></i> Adaptive Motion</div>
+        </div>
+        <div class="addon-metrics">
+          <div class="am"><div class="am-v" style="color:var(--cyan)">+7.1%</div><div class="am-l">Рост OEE</div></div>
+          <div class="am"><div class="am-v" style="color:var(--cyan)">−12%</div><div class="am-l">Cycle Time</div></div>
+          <div class="am"><div class="am-v" style="color:var(--green)">−8.7%</div><div class="am-l">Энергия</div></div>
+        </div>
+        <div style="background:#0d1117;border-radius:8px;padding:12px;margin-bottom:14px;">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:7px;">ROI для вашего флота</div>
+          <div class="spd-row" style="margin-bottom:6px;"><span class="spd-l">Роботов:</span><input type="range" min="5" max="100" value="34" step="1" oninput="updateRoi(this.value)"><span class="spd-v" id="roiR">34</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;"><span class="m">Экономия / год</span><span style="font-weight:700;color:var(--cyan);" id="roiS">₽17.0M</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:3px;"><span class="m">Окупаемость</span><span style="font-weight:700;color:var(--green);" id="roiP">1.1 мес</span></div>
+        </div>
+        <button class="addon-btn aiopt-btn" onclick="nav('aiopt',null)">Подключить AI Optimization →</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sh"><h3>Сравнение планов</h3></div>
+      <table class="compare-table">
+        <thead><tr><th style="width:220px;">Возможность</th><th class="pc">Base</th><th class="pc" style="background:rgba(59,130,246,0.06);">Profi ✓</th><th class="pc">Enterprise</th></tr></thead>
+        <tbody>
+          <tr><td class="m">Мониторинг флота</td><td class="pc"><span style="font-size:11px;color:var(--muted)">до 10</span></td><td class="pc" style="background:rgba(59,130,246,0.04)"><span style="font-size:11px;color:var(--muted)">до 50</span></td><td class="pc"><span class="g" style="font-size:11px;">∞</span></td></tr>
+          <tr><td class="m">Предиктивное ТО (AI)</td><td class="pc"><span class="cx">—</span></td><td class="pc" style="background:rgba(59,130,246,0.04)"><span class="ck">✓</span></td><td class="pc"><span class="ck">✓</span></td></tr>
+          <tr><td class="m">Цифровой двойник</td><td class="pc"><span class="cx">—</span></td><td class="pc" style="background:rgba(59,130,246,0.04)"><span class="ck">✓</span></td><td class="pc"><span class="ck">✓</span></td></tr>
+          <tr><td class="m">AI Optimization Engine</td><td class="pc"><span class="cx">—</span></td><td class="pc" style="background:rgba(59,130,246,0.04)"><span class="ca">+ ₽150K/мес</span></td><td class="pc"><span class="ck">✓</span></td></tr>
+          <tr><td class="m">Vision AI</td><td class="pc"><span class="cx">—</span></td><td class="pc" style="background:rgba(59,130,246,0.04)"><span class="ca">+ ₽120K/мес</span></td><td class="pc"><span class="ck">✓</span></td></tr>
+          <tr><td class="m">Выездной сервис</td><td class="pc"><span class="cx">—</span></td><td class="pc" style="background:rgba(59,130,246,0.04)"><span style="font-size:11px;color:var(--muted)">12/год</span></td><td class="pc"><span class="g" style="font-size:11px;">∞</span></td></tr>
+          <tr><td class="m">SLA реакция</td><td class="pc"><span style="font-size:11px;color:var(--muted)">24 ч</span></td><td class="pc" style="background:rgba(59,130,246,0.04)"><span style="font-size:11px;color:var(--muted)">8 ч</span></td><td class="pc"><span style="font-size:11px;color:var(--green)">4 ч</span></td></tr>
+          <tr><td style="font-weight:600;">Цена / робот / мес.</td><td class="pc" style="font-weight:600;color:var(--muted2)">₽3 500</td><td class="pc" style="font-weight:700;color:var(--blue);background:rgba(59,130,246,0.04)">₽5 900</td><td class="pc" style="font-weight:700;color:var(--cyan)">₽9 800</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ════ ЗАЯВКИ ════ -->
+  <div class="page" id="pg-tickets">
+    <div class="g4">
+      <div class="card"><div class="kpi-l">Открытых заявок</div><div class="kpi-v">4</div></div>
+      <div class="card"><div class="kpi-l">В работе у Robotech</div><div class="kpi-v b">2</div></div>
+      <div class="card"><div class="kpi-l">Закрыто в этом месяце</div><div class="kpi-v g">11</div></div>
+      <div class="card"><div class="kpi-l">Avg время закрытия</div><div class="kpi-v">4.2 ч</div></div>
+    </div>
+    <div class="g21">
+      <div>
+        <div class="sh" style="margin-bottom:10px;"><h3>Активные заявки</h3></div>
+        <div class="ticket"><div class="ticket-hdr"><span style="font-size:13px;font-weight:500;">#RT-2024-089 — Вибрация J3 на RT-017</span><span class="bdg r">Критичный</span></div><div style="font-size:11px;color:var(--muted);margin-top:3px;">12 мая 10:45 · Инженер: Сычиков А.</div><div style="margin-top:7px;font-size:12px;color:var(--muted2);">Диагностика завершена. Замена редуктора J3. Выезд: 13 мая 09:00.</div></div>
+        <div class="ticket"><div class="ticket-hdr"><span style="font-size:13px;font-weight:500;">#RT-2024-087 — Настройка EtherCAT оси</span><span class="bdg b">Средний</span></div><div style="font-size:11px;color:var(--muted);margin-top:3px;">10 мая · В обработке</div><div style="margin-top:7px;font-size:12px;color:var(--muted2);">Ожидается конфиг-файл от клиента.</div></div>
+        <button class="tb-btn" style="width:100%;justify-content:center;margin-top:6px;"><i class="ti ti-plus"></i> Создать заявку</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div class="sh"><h3>Мой план обслуживания</h3></div>
+          <div style="font-size:12px;display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;justify-content:space-between;"><span class="m">Пакет</span><span class="bdg b">Support Plus</span></div>
+            <div style="display:flex;justify-content:space-between;"><span class="m">SLA реакция</span><span style="font-weight:600;">8 часов</span></div>
+            <div style="display:flex;justify-content:space-between;"><span class="m">Выездов / год</span><span style="font-weight:600;">4 из 12</span></div>
+            <div style="display:flex;justify-content:space-between;"><span class="m">Действует до</span><span style="font-weight:600;">31 дек 2025</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="sh"><h3>Закреплённый инженер</h3></div>
+          <div style="display:flex;align-items:center;gap:10px;"><div style="width:40px;height:40px;border-radius:50%;background:var(--bdim);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:var(--blue);">СА</div><div><div style="font-size:14px;font-weight:500;">Сычиков Андрей</div><div style="font-size:11px;color:var(--muted);">Сервисный инженер · Robotech</div></div></div>
+          <div style="margin-top:10px;font-size:12px;color:var(--muted2);display:flex;flex-direction:column;gap:4px;"><div>📞 +7 495 123-45-67</div><div>✉ sychikov@robotech.ru</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ДОКУМЕНТАЦИЯ ════ -->
+  <div class="page" id="pg-docs">
+    <div class="g3">
+      <div class="card"><div class="kpi-l">Документов в базе</div><div class="kpi-v">84</div></div>
+      <div class="card"><div class="kpi-l">Обновлений за месяц</div><div class="kpi-v">7</div></div>
+      <div class="card"><div class="kpi-l">Версия</div><div class="kpi-v" style="font-size:17px;">RMCS 2.4.1</div></div>
+    </div>
+    <div class="card">
+      <div class="sh"><h3>Разделы документации</h3></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:9px;padding:13px;cursor:pointer;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;"><i class="ti ti-book" style="font-size:18px;color:var(--blue)"></i><strong style="font-size:13px;">Руководство пользователя</strong></div><div style="font-size:12px;color:var(--muted);">Режимы, программирование, команды движения</div></div>
+        <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:9px;padding:13px;cursor:pointer;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;"><i class="ti ti-code" style="font-size:18px;color:var(--cyan)"></i><strong style="font-size:13px;">Справочник команд</strong></div><div style="font-size:12px;color:var(--muted);">PTP, LIN, CIRC, I/O, сварочные функции</div></div>
+        <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:9px;padding:13px;cursor:pointer;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;"><i class="ti ti-plug" style="font-size:18px;color:var(--amber)"></i><strong style="font-size:13px;">EtherCAT и интеграция</strong></div><div style="font-size:12px;color:var(--muted);">Настройка мастера, PDO, синхронизация</div></div>
+        <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:9px;padding:13px;cursor:pointer;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;"><i class="ti ti-shield-check" style="font-size:18px;color:var(--green)"></i><strong style="font-size:13px;">Безопасность SIL2/PLd</strong></div><div style="font-size:12px;color:var(--muted);">Зоны, аварийный останов, мониторинг</div></div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- content -->
+</div><!-- main -->
+</div><!-- shell -->
+
+<script>
+var PT={x:847,y:124,z:512,rx:0,ry:0,rz:0};
+var playing=false,brake=false,curMode='T1',curFilt='all',selId=null;
+var calcR=34,calcS2=2;
+
+var pageTitles={overview:'Обзор производства',fleet:'Мой флот роботов',oee:'OEE и эффективность',downtime:'Простои и причины',maint:'Предиктивное обслуживание',alerts:'Тревоги и события',aiopt:'AI Optimization Engine',vision:'Vision AI',twin:'Цифровой двойник',copilot:'AI Ассистент',programs:'Программы роботов',subs:'Подписка и тарифы',tickets:'Заявки в поддержку',docs:'Документация'};
+
+function nav(id,el){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on');});
+  var pg=document.getElementById('pg-'+id);if(pg)pg.classList.add('on');
+  document.querySelectorAll('.ni').forEach(function(n){n.classList.remove('on');});
+  if(el)el.classList.add('on');
+  else document.querySelectorAll('.ni').forEach(function(n){if(n.getAttribute('onclick')&&n.getAttribute('onclick').indexOf("'"+id+"'")>-1)n.classList.add('on');});
+  document.getElementById('pageTitle').textContent=pageTitles[id]||id;
+  if(id==='fleet')renderGrid();
+  if(id==='overview')buildHeatmap();
+}
+
+setInterval(function(){document.getElementById('clk').textContent=new Date().toLocaleTimeString('ru-RU');},1000);
+document.getElementById('clk').textContent=new Date().toLocaleTimeString('ru-RU');
+
+function buildHeatmap(){
+  var el=document.getElementById('heatmap');
+  if(!el||el.children.length)return;
+  var ST=['g','g','g','g','a','g','g','g','g','r','g','g','a','g','g','g','g','g','a','g','g','g','r','g','g','g','g','g','g','g','g','m2','m2','m2'];
+  var C={g:'#10b981',a:'#f59e0b',r:'#ef4444',m2:'#334155'};
+  ST.forEach(function(s,i){var c=document.createElement('div');c.className='hm-cell';c.style.background=C[s]+'35';c.style.border='1px solid '+C[s]+'55';c.style.color=C[s];c.textContent=String(i+1).padStart(2,'0');el.appendChild(c);});
+}
+
+var ROBOTS=[
+  /* ── Robotech ── */
+  {id:'RT-001',mdl:'RT6-EW',vendor:'robotech',line:'Сварка №1',type:'weld',st:'g',temp:64,load:58,oee:91.3,hrs:14203,to:'1 июня',ai:'Штатный режим. OEE 91.3% — лидер флота. Следующее ТО через 340 ч.'},
+  {id:'RT-017',mdl:'RT6-EW',vendor:'robotech',line:'Сварка №2',type:'weld',st:'r',temp:81,load:88,oee:62.3,hrs:8421,to:'СРОЧНО',ai:'КРИТИЧНО: вибрация J3 = 88 м/с² (лимит 60). Остановите и вызовите сервис.'},
+  {id:'RT-008',mdl:'RT8-PL',vendor:'robotech',line:'Паллет. №1',type:'pal',st:'g',temp:58,load:62,oee:89.7,hrs:19872,to:'19 мая',ai:'Стабильно. Подшипник J1 — мониторинг через 260 ч.'},
+  {id:'RT-031',mdl:'RT6-PL',vendor:'robotech',line:'Паллет. №2',type:'pal',st:'m2',temp:45,load:0,oee:0,hrs:21000,to:'14 мая',ai:'На плановом ТО. Возврат — 14 мая 14:00.'},
+  /* ── Step ── */
+  {id:'SP-201',mdl:'SR10C',vendor:'step',line:'Сварка №3',type:'weld',st:'g',temp:62,load:55,oee:87.8,hrs:9340,to:'10 июня',ai:'Норма. Параметры сварочного тока в допуске.'},
+  {id:'SP-202',mdl:'SR20B',vendor:'step',line:'Паллет. №3',type:'pal',st:'a',temp:68,load:74,oee:74.2,hrs:7820,to:'18 мая',ai:'Повышенная нагрузка J4. Рекомендую снизить скорость на 10%.'},
+  {id:'SP-203',mdl:'SR6C',vendor:'step',line:'Покраска №2',type:'paint',st:'g',temp:50,load:42,oee:84.1,hrs:5600,to:'22 июня',ai:'Штатный режим. Расход краски в норме.'},
+  /* ── KUKA ── */
+  {id:'KK-101',mdl:'KR10 R1100',vendor:'kuka',line:'Сварка №1',type:'weld',st:'g',temp:59,load:51,oee:90.1,hrs:22400,to:'5 июля',ai:'Высокая наработка. Проверка редуктора A1 рекомендована при следующем ТО.'},
+  {id:'KK-102',mdl:'KR16 R1610',vendor:'kuka',line:'Паллет. №2',type:'pal',st:'a',temp:70,load:69,oee:77.5,hrs:18700,to:'28 мая',ai:'Вибрация A2 на верхней границе нормы. Плановый осмотр ускорить.'},
+  {id:'KK-103',mdl:'KR6 R900',vendor:'kuka',line:'Покраска №1',type:'paint',st:'g',temp:53,load:46,oee:86.4,hrs:14100,to:'15 июня',ai:'Параметры в норме. Калибровка TCP выполнена 3 дня назад.'},
+  /* ── Fanuc ── */
+  {id:'FC-301',mdl:'M-10iA/12',vendor:'fanuc',line:'Сварка №2',type:'weld',st:'g',temp:61,load:57,oee:88.9,hrs:31200,to:'20 июня',ai:'Высокая наработка. Превентивная замена масла в редукторах рекомендована.'},
+  {id:'FC-302',mdl:'M-20iB/25',vendor:'fanuc',line:'Паллет. №1',type:'pal',st:'g',temp:56,load:60,oee:91.0,hrs:28900,to:'12 июля',ai:'Отличное состояние. OEE 91% — один из лучших показателей в флоте.'},
+  {id:'FC-303',mdl:'P-250iB',vendor:'fanuc',line:'Покраска №2',type:'paint',st:'r',temp:78,load:83,oee:55.4,hrs:19300,to:'СРОЧНО',ai:'КРИТИЧНО: ошибка J3 Overload. Возможно засорение трубок краски. Требуется диагностика.'},
+  /* ── Ligent ── */
+  {id:'LG-401',mdl:'LR6-1400',vendor:'ligent',line:'Сварка №3',type:'weld',st:'g',temp:58,load:52,oee:86.7,hrs:4200,to:'30 июня',ai:'Новый робот. Параметры в норме, идёт набор статистики.'},
+  {id:'LG-402',mdl:'LR12-1600',vendor:'ligent',line:'Паллет. №3',type:'pal',st:'g',temp:55,load:48,oee:85.3,hrs:3800,to:'5 июля',ai:'Штатный режим. Первое плановое ТО через 800 ч.'},
+  {id:'LG-403',mdl:'LR6-900',vendor:'ligent',line:'Покраска №1',type:'paint',st:'a',temp:64,load:61,oee:79.8,hrs:3100,to:'25 мая',ai:'Небольшое отклонение вязкости краски. Проверить настройки форсунки.'},
+  {id:'LG-404',mdl:'LR20-2000',vendor:'ligent',line:'Паллет. №2',type:'pal',st:'g',temp:52,load:44,oee:88.0,hrs:2600,to:'10 июля',ai:'Норма. Новейшая модель — адаптивное управление активно.'},
+];
+
+var stC={g:'#10b981',a:'#f59e0b',r:'#ef4444',m2:'#475569'};
+var stL={g:'В работе',a:'Предупр.',r:'Авария',m2:'На ТО'};
+var stBg={g:'rgba(16,185,129,.15)',a:'rgba(245,158,11,.15)',r:'rgba(239,68,68,.15)',m2:'rgba(71,85,105,.3)'};
+var tC={weld:'#fca5a5',pal:'#93c5fd',paint:'#6ee7b7'};
+var tL={weld:'Сварка',pal:'Паллетирование',paint:'Покраска'};
+var tCl={weld:'tw',pal:'tp',paint:'tpt'};
+/* vendor maps */
+var vColor={robotech:'#3B82F6',step:'#10B981',kuka:'#F59E0B',fanuc:'#EF4444',ligent:'#A78BFA'};
+var vLabel={robotech:'Robotech',step:'Step',kuka:'KUKA',fanuc:'Fanuc',ligent:'Ligent'};
+var vBg={robotech:'rgba(59,130,246,0.15)',step:'rgba(16,185,129,0.15)',kuka:'rgba(245,158,11,0.15)',fanuc:'rgba(239,68,68,0.15)',ligent:'rgba(167,139,250,0.15)'};
+function oc(v){return v>=85?'#10b981':v>=75?'#f59e0b':v>0?'#ef4444':'#475569';}
+function tc(v){return v>75?'#ef4444':v>65?'#f59e0b':'#e2e8f0';}
+
+function mkSvg(type,st,big){
+  var c=tC[type]||'#94a3b8',sc=stC[st]||'#10b981';
+  var w=big?200:160,h=big?175:145;
+  var cx=big?105:95,cy=big?115:105,r1=big?14:11,r2=big?7:6;
+  var ee='';
+  if(type==='weld'){var ex=big?155:142,ey=big?54:50,ex2=big?170:155,ey2=big?37:35,ecx=big?173:158;ee='<ellipse cx="'+ex+'" cy="'+ey+'" rx="7" ry="3" fill="'+c+'" opacity=".85"/><line x1="'+ex+'" y1="'+(ey-3)+'" x2="'+ex2+'" y2="'+ey2+'" stroke="'+c+'" stroke-width="'+(big?3:2.5)+'" stroke-linecap="round"/><circle cx="'+ecx+'" cy="'+(ey2-3)+'" r="4" fill="#f59e0b" opacity=".9"/>';}
+  else if(type==='pal'){var px=big?143:130,py=big?46:43,pw=big?21:18,ph=big?15:13;ee='<rect x="'+px+'" y="'+py+'" width="'+pw+'" height="'+ph+'" rx="2" fill="'+c+'" opacity=".85"/><line x1="'+(px+1)+'" y1="'+(py+ph/2)+'" x2="'+(px-2)+'" y2="'+(py+ph+6)+'" stroke="'+c+'" stroke-width="1.5"/><line x1="'+(px+pw-1)+'" y1="'+(py+ph/2)+'" x2="'+(px+pw+2)+'" y2="'+(py+ph+6)+'" stroke="'+c+'" stroke-width="1.5"/>';}
+  else{var vx=big?153:140,vy=big?52:48;ee='<circle cx="'+vx+'" cy="'+vy+'" r="8" fill="'+c+'" opacity=".75"/><circle cx="'+vx+'" cy="'+vy+'" r="3.5" fill="'+c+'"/><path d="M '+(vx+7)+' '+(vy-5)+' Q '+(vx+20)+' '+(vy-16)+' '+(vx+17)+' '+(vy-28)+'" stroke="'+c+'" stroke-width="2" fill="none" opacity=".7"/>';}
+  var vy0=big?178:165,vr=big?60:52;
+  return '<svg viewBox="0 0 '+(big?210:190)+' '+(big?185:170)+'" width="'+w+'" height="'+h+'" xmlns="http://www.w3.org/2000/svg">'
+    +'<ellipse cx="'+cx+'" cy="'+vy0+'" rx="'+vr+'" ry="7" fill="'+sc+'" opacity=".1"/>'
+    +'<rect x="'+(cx-37)+'" y="'+(vy0-20)+'" width="74" height="20" rx="5" fill="'+sc+'" opacity=".18" stroke="'+sc+'" stroke-width="1.4" stroke-opacity=".5"/>'
+    +'<rect x="'+(cx-15)+'" y="'+(cy-5)+'" width="30" height="'+(vy0-cy-15)+'" rx="5" fill="rgba(148,163,184,.13)" stroke="'+sc+'" stroke-width="1.3" stroke-opacity=".6"/>'
+    +'<circle cx="'+cx+'" cy="'+(cy-1)+'" r="'+r1+'" fill="rgba(148,163,184,.18)" stroke="'+sc+'" stroke-width="1.6" stroke-opacity=".8"/>'
+    +'<circle cx="'+cx+'" cy="'+(cy-1)+'" r="'+r2+'" fill="'+sc+'" opacity=".45"/>'
+    +'<rect x="'+(cx-11)+'" y="'+(cy-51)+'" width="22" height="52" rx="4" transform="rotate(-18 '+cx+' '+(cy-2)+')" fill="rgba(148,163,184,.13)" stroke="'+sc+'" stroke-width="1.3" stroke-opacity=".5"/>'
+    +'<circle cx="'+cx+'" cy="'+(cy-7)+'" r="'+(r1-5)+'" fill="rgba(148,163,184,.18)" stroke="'+sc+'" stroke-width="1.5" stroke-opacity=".65"/>'
+    +'<rect x="'+(cx-9)+'" y="'+(cy-88)+'" width="18" height="43" rx="3" transform="rotate(30 '+(cx+12)+' '+(cy-40)+')" fill="rgba(148,163,184,.11)" stroke="'+sc+'" stroke-width="1.1" stroke-opacity=".4"/>'
+    +ee
+    +'<circle cx="'+(big?188:170)+'" cy="20" r="'+(big?6:5)+'" fill="'+sc+'" opacity="'+(st==='g'?'.9':st==='a'?'.8':'.5')+'"/>'
+    +'</svg>';
+}
+
+var PROGS={weld:[{n:1,cmd:'ASSIGN',a:'speed=800'},{n:2,cmd:'PTP',a:'HOME v=800'},{n:3,cmd:'LIN',a:'WELD_START v=200',act:1},{n:4,cmd:'SET_DO',a:'WELD_ON=1'},{n:5,cmd:'LIN',a:'P1 v=80'},{n:6,cmd:'CIRC',a:'P2 P3 v=60'},{n:7,cmd:'SET_DO',a:'WELD_ON=0'},{n:8,cmd:'DELAY',a:'t=0.5'}],pal:[{n:1,cmd:'ASSIGN',a:'rows=4 cols=4'},{n:2,cmd:'FOR',a:'i=1 to 16'},{n:3,cmd:'PTP',a:'PICK_POS v=800',act:1},{n:4,cmd:'LIN',a:'PICK_DN v=150'},{n:5,cmd:'SET_DO',a:'GRIP=1'},{n:6,cmd:'LIN',a:'PLACE_P[i] v=600'},{n:7,cmd:'SET_DO',a:'GRIP=0'},{n:8,cmd:'END_FOR',a:''}],paint:[{n:1,cmd:'ASSIGN',a:'pres=4.5bar'},{n:2,cmd:'PTP',a:'PAINT_HOME v=500'},{n:3,cmd:'SET_DO',a:'SPRAY=1',act:1},{n:4,cmd:'LIN',a:'PA v=180'},{n:5,cmd:'CIRC',a:'PB PC v=160'},{n:6,cmd:'LIN',a:'PD v=180'},{n:7,cmd:'SET_DO',a:'SPRAY=0'},{n:8,cmd:'PTP',a:'HOME v=500'}]};
+var PARAMS={weld:[['Макс. скорость','1200 мм/с'],['Ускорение','3000 мм/с²'],['Сглаживание','30 мм'],['Траектория','LIN+CIRC'],['Инструмент','Tool 1 (горелка)']],pal:[['Макс. скорость','1000 мм/с'],['Шаг X','520 мм'],['Шаг Y','520 мм'],['Инструмент','Tool 1 (захват)'],['Сетка','4×4']],paint:[['Макс. скорость','800 мм/с'],['Давление','4.5 бар'],['Расстояние','200 мм'],['Инструмент','Tool 1 (форсунка)'],['Траектория','LIN+CIRC']]};
+
+function filt(f,btn){
+  curFilt=f;
+  document.querySelectorAll('.f-btn').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  renderGrid();
+}
+
+function renderGrid(){
+  var rs=ROBOTS.filter(function(r){
+    if(curFilt==='all')return true;
+    if(curFilt==='online')return r.st==='g';
+    if(curFilt==='alert')return r.st==='a'||r.st==='r';
+    if(curFilt.startsWith('v-'))return r.vendor===curFilt.slice(2);
+    return r.type===curFilt;
+  });
+  var g=document.getElementById('rGrid');g.innerHTML='';
+  rs.forEach(function(r){
+    var extra=r.st==='a'?' warn':r.st==='r'?' crit':r.st==='m2'?' warn':'';
+    var d=document.createElement('div');
+    d.className='r-card'+extra+(selId===r.id?' sel':'');
+    d.innerHTML='<div class="r-vis"><div class="r-grid-bg"></div>'
+      +'<span class="r-tag '+tCl[r.type]+'">'+tL[r.type]+'</span>'
+      +'<div class="r-sdot" style="background:'+stC[r.st]+'"></div>'
+      +mkSvg(r.type,r.st,false)
+      +'<div class="r-oee" style="color:'+oc(r.oee)+'">'+(r.oee>0?r.oee.toFixed(1)+'%':'ТО')+'</div>'
+      +'</div>'
+      +'<div class="r-info"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;"><div class="r-id">'+r.id+'</div><span style="font-size:10px;font-weight:600;background:'+vBg[r.vendor]+';color:'+vColor[r.vendor]+';padding:2px 7px;border-radius:4px;">'+vLabel[r.vendor]+'</span></div><div class="r-sub2">'+r.mdl+' · '+r.line+'</div>'
+      +'<div class="r-mrow">'
+      +'<div class="r-m"><div class="r-mv" style="color:'+tc(r.temp)+'">'+r.temp+'°</div><div class="r-ml">Темп.</div></div>'
+      +'<div class="r-m"><div class="r-mv" style="color:'+(r.load>80?'#ef4444':r.load>60?'#f59e0b':'#e2e8f0')+'">'+r.load+'%</div><div class="r-ml">Нагр.</div></div>'
+      +'<div class="r-m"><div style="font-size:10px;background:'+stBg[r.st]+';color:'+stC[r.st]+';padding:2px 6px;border-radius:4px;font-weight:600;">'+stL[r.st]+'</div></div>'
+      +'</div></div>';
+    (function(rid){d.addEventListener('click',function(){openDet(rid);});})(r.id);
+    g.appendChild(d);
+  });
+  renderList();
+}
+
+function openDet(id){
+  selId=id;
+  var r=null;for(var i=0;i<ROBOTS.length;i++){if(ROBOTS[i].id===id){r=ROBOTS[i];break;}}
+  if(!r)return;
+  document.getElementById('dId').textContent=r.id;
+  document.getElementById('dSub').textContent=r.mdl+' · '+r.line+' · '+vLabel[r.vendor];
+  var dd=document.getElementById('dDot');dd.style.background=stC[r.st];dd.className='dot '+(r.st==='g'?'g':r.st==='a'?'a':r.st==='r'?'r':'m2');
+  var db=document.getElementById('dBdg');db.textContent=stL[r.st];db.className='bdg '+(r.st==='g'?'g':r.st==='a'?'a':r.st==='r'?'r':'m');
+  document.getElementById('dSvg').innerHTML=mkSvg(r.type,r.st,true);
+  document.getElementById('dAi').textContent=r.ai;
+  var axes=[{l:'A1',v:0},{l:'A2',v:-90},{l:'A3',v:15},{l:'A4',v:0},{l:'A5',v:45},{l:'A6',v:0}];
+  document.getElementById('axWrap').innerHTML=axes.map(function(a){return '<div class="ax-row"><span class="ax-l">'+a.l+'</span><div class="ax-bar"><div class="ax-fill" style="width:'+(Math.abs(a.v)/1.8+50)+'%"></div></div><span class="ax-v">'+a.v.toFixed(1)+'°</span></div>';}).join('');
+  document.getElementById('dStats').innerHTML=
+    '<div class="d-stat"><div class="d-sv" style="color:'+oc(r.oee)+'">'+(r.oee>0?r.oee.toFixed(1)+'%':'—')+'</div><div class="d-sl">OEE</div></div>'
+    +'<div class="d-stat"><div class="d-sv" style="color:'+tc(r.temp)+'">'+r.temp+'°C</div><div class="d-sl">Темп.</div></div>'
+    +'<div class="d-stat"><div class="d-sv">'+r.hrs.toLocaleString('ru')+'</div><div class="d-sl">Часов</div></div>'
+    +'<div class="d-stat"><div class="d-sv" style="font-size:12px;color:'+(r.to==='СРОЧНО'?'#ef4444':'#e2e8f0')+'">'+r.to+'</div><div class="d-sl">Сл. ТО</div></div>';
+  var pn={weld:'weld_seam_A12',pal:'pallet_box_500',paint:'paint_base_coat'};
+  document.getElementById('pName').textContent=pn[r.type];
+  document.getElementById('pWrap').innerHTML=(PROGS[r.type]||PROGS.weld).map(function(l){return '<div class="p-line'+(l.act?' act':'')+'"><span class="pl-n">'+l.n+'</span><span class="pl-cmd">'+l.cmd+'</span><span class="pl-a"> '+l.a+'</span></div>';}).join('');
+  document.getElementById('parWrap').innerHTML=(PARAMS[r.type]||PARAMS.weld).map(function(p){return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bdr);font-size:12px;"><span style="color:var(--muted)">'+p[0]+'</span><span style="font-weight:600;font-family:var(--mono)">'+p[1]+'</span></div>';}).join('');
+  PT={x:847,y:124,z:512,rx:0,ry:0,rz:0};updJog();
+  document.getElementById('detPanel').style.display='block';
+  renderGrid();
+  document.getElementById('detPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function closeDet(){selId=null;document.getElementById('detPanel').style.display='none';renderGrid();}
+
+function jog(ax,d){
+  var step={T1:5,T2:10,A:20,E:20}[curMode]||5;
+  if(ax==='x')PT.x=Math.round(Math.max(-2000,Math.min(2000,PT.x+d*step)));
+  else if(ax==='y')PT.y=Math.round(Math.max(-2000,Math.min(2000,PT.y+d*step)));
+  else if(ax==='z')PT.z=Math.round(Math.max(0,Math.min(2000,PT.z+d*step)));
+  else if(ax==='rx')PT.rx=Math.round(Math.max(-180,Math.min(180,PT.rx+d*step*0.5)));
+  else if(ax==='ry')PT.ry=Math.round(Math.max(-180,Math.min(180,PT.ry+d*step*0.5)));
+  else if(ax==='rz')PT.rz=Math.round(Math.max(-360,Math.min(360,PT.rz+d*step*0.5)));
+  updJog();
+}
+function updJog(){
+  document.getElementById('jX').textContent=PT.x.toFixed(1);document.getElementById('jY').textContent=PT.y.toFixed(1);document.getElementById('jZ').textContent=PT.z.toFixed(1);
+  document.getElementById('jRX').textContent=PT.rx.toFixed(1);document.getElementById('jRY').textContent=PT.ry.toFixed(1);document.getElementById('jRZ').textContent=PT.rz.toFixed(1);
+  var e=document.getElementById('dTcp');if(e)e.textContent='TCP: X='+PT.x+' Y='+PT.y+' Z='+PT.z+' мм';
+}
+function setMode(m,el){curMode=m;document.querySelectorAll('.m-btn').forEach(function(b){b.classList.remove('on');});el.classList.add('on');}
+function ctab(t,el){
+  document.querySelectorAll('.ct').forEach(function(b){b.classList.remove('on');});el.classList.add('on');
+  document.getElementById('tJog').style.display=t==='jog'?'':'none';
+  document.getElementById('tProg').style.display=t==='prog'?'':'none';
+  document.getElementById('tPar').style.display=t==='par'?'':'none';
+}
+function togglePlay(){playing=!playing;var b=document.getElementById('playBtn');if(playing){b.textContent='⏸ Пауза';b.style.background='#d97706';}else{b.textContent='▶ Пуск';b.style.background='var(--green)';}}
+function doStop(){playing=false;var b=document.getElementById('playBtn');b.textContent='▶ Пуск';b.style.background='var(--green)';}
+function doHome(){PT={x:0,y:0,z:500,rx:0,ry:0,rz:0};updJog();}
+function toggleBrake(){brake=!brake;var b=document.getElementById('brakeBtn');b.textContent=brake?'🔓 Тормоз ВКЛ':'🔒 Тормоз';b.className=brake?'sb2 brake-on':'sb2';}
+
+function renderList(){
+  var tb=document.getElementById('listTbl');tb.innerHTML='';
+  ROBOTS.forEach(function(r){
+    var tr=document.createElement('tr');tr.style.cursor='pointer';
+    tr.innerHTML='<td style="font-weight:700;">'+r.id+'</td>'
+      +'<td><span style="font-size:10px;background:'+vBg[r.vendor]+';color:'+vColor[r.vendor]+';padding:2px 7px;border-radius:4px;font-weight:600;">'+vLabel[r.vendor]+'</span></td>'
+      +'<td><span style="font-size:10px;background:'+(r.type==='weld'?'rgba(239,68,68,.18)':r.type==='pal'?'rgba(59,130,246,.18)':'rgba(16,185,129,.18)')+';color:'+tC[r.type]+';padding:2px 6px;border-radius:4px;">'+tL[r.type]+'</span></td>'
+      +'<td style="color:var(--muted)">'+r.line+'</td>'
+      +'<td><span style="font-size:10px;background:'+stBg[r.st]+';color:'+stC[r.st]+';padding:2px 7px;border-radius:4px;font-weight:600;">'+stL[r.st]+'</span></td>'
+      +'<td style="font-weight:700;color:'+oc(r.oee)+'">'+(r.oee>0?r.oee.toFixed(1)+'%':'—')+'</td>'
+      +'<td style="color:'+tc(r.temp)+'">'+r.temp+'°C</td>'
+      +'<td><button style="background:var(--surf2);border:1px solid var(--bdr2);color:var(--muted2);padding:4px 9px;border-radius:5px;cursor:pointer;font-size:11px;" onclick="openDet(\''+r.id+'\')">→ Открыть</button></td>';
+    tb.appendChild(tr);
+  });
+}
+
+var AI_A={
+  '4a21':'<strong>0x4A21 — Vibration Threshold Exceeded (J3)</strong><br><br>Вибрация 88 м/с² превышает лимит 60 м/с². AI прогноз: износ редуктора J3, вероятность 91%.<div class="code-bl">SetAxisParam(AXIS_J3, PARAM_MAX_JERK, 700);\nRunDiagCycle(AXIS_J3, DIAG_VIBRATION);</div>',
+  'цикл':'Для снижения на 10%: включи Blend Radius 30мм на переходах LIN→LIN, скорость TCP с 800 до 950 мм/с.<div class="code-bl">LIN(P2, v=950, blendR=30)\nLIN(P3, v=800)</div>',
+  'lin':'Программа сварки по трём точкам:<div class="code-bl">PTP(HOME)\nLIN(WELD_START, v=200)\nSET_DO(WELD_ON, 1)\nLIN(P1, v=80)\nLIN(P2, v=80)\nLIN(P3, v=80)\nSET_DO(WELD_ON, 0)</div>',
+  'паллет':'Шаг X=520мм, Y=520мм. Скорость подхода 600мм/с.<div class="code-bl">PALLET_STEP_X=520;\nPALLET_STEP_Y=520;\nROWS=4; COLS=4;</div>',
+  'ethercat':'DC_SYNC0, период 1000 мкс, PDO mapping 0x1600.<div class="code-bl">SLAVE_ID=1, PDO_IN=0x1600\nSYNC_MODE=DC_SYNC0, PERIOD=1000us</div>',
+};
+function sendAi(t){document.getElementById('chatIn').value=t;sendChatMsg();}
+function sendChatMsg(){
+  var inp=document.getElementById('chatIn'),t=inp.value.trim();if(!t)return;
+  var box=document.getElementById('chatBox');
+  var um=document.createElement('div');um.className='chat-msg';
+  um.innerHTML='<div class="chat-av usr"><i class="ti ti-user" style="font-size:13px;"></i></div><div class="chat-bubble usr">'+t+'</div>';
+  box.appendChild(um);inp.value='';
+  setTimeout(function(){
+    var tl=t.toLowerCase();
+    var key=tl.includes('4a21')||tl.includes('вибрац')?'4a21':tl.includes('цикл')?'цикл':tl.includes('lin')||tl.includes('свар')?'lin':tl.includes('паллет')?'паллет':tl.includes('ethercat')||tl.includes('ось')?'ethercat':'';
+    var ans=AI_A[key]||'Анализирую конфигурацию RMCS для флота ПАО МеталлПро. Уточните параметры или укажите конкретный робот.';
+    var bm=document.createElement('div');bm.className='chat-msg';
+    bm.innerHTML='<div class="chat-av bot">AI</div><div class="chat-bubble">'+ans+'</div>';
+    box.appendChild(bm);box.scrollTop=box.scrollHeight;
+  },500);
+  box.scrollTop=box.scrollHeight;
+}
+
+function updateRoi(v){
+  document.getElementById('roiR').textContent=v;
+  document.getElementById('roiS').textContent='₽'+(v*2*500000/1000000).toFixed(1)+'M';
+  document.getElementById('roiP').textContent=(150000*12/(v*2*500000)).toFixed(1)+' мес';
+}
+function updateCalc(v){calcR=parseInt(v);document.getElementById('calcR').textContent=v;recalc();}
+function updateCalcS(v){calcS2=parseInt(v);document.getElementById('calcS').textContent=v;recalc();}
+function recalc(){
+  document.getElementById('calcResult').textContent='₽'+(calcR*calcS2*250000/1000000).toFixed(1)+'M';
+  document.getElementById('calcDetail').textContent=calcR+' роб. × '+calcS2+' смены × 250K₽';
+  document.getElementById('calcPayback').textContent=(150000*12/(calcR*calcS2*250000)).toFixed(1)+' мес';
+}
+
+// Init
+renderGrid();
+</script>
+</body>
+</html>
